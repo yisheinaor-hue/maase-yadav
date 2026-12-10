@@ -4,11 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="מעסה ידיו – עיסוי וטיפול הוליסטי לגברים בקליניקה ברותם">
+<meta name="description" content="מעסה ידיו – עיסוי וטיפול הוליסטי לגברים ברותם">
 <title>מעסה ידיו | משה נא אור</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
 <style>
 :root{
@@ -16,12 +17,12 @@
  --light:#eee8f3;
  --ink:#29272d;
  --muted:#77717b;
- --paper:#f8f7f3;
+ --paper:#f7f5ef;
 }
 *{box-sizing:border-box}
 html{
  scroll-behavior:smooth;
- scroll-padding-top:80px;
+ scroll-padding-top:85px;
 }
 body{
  margin:0;
@@ -29,7 +30,7 @@ body{
  color:var(--ink);
  font:16px/1.8 Heebo,Arial,sans-serif;
 }
-a{text-decoration:none;color:inherit}
+a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
 button{cursor:pointer}
 button:disabled{cursor:default}
@@ -46,32 +47,28 @@ nav{
  margin:auto;
  padding:14px 25px;
  display:flex;
- justify-content:space-between;
  align-items:center;
+ justify-content:space-between;
  gap:15px;
 }
 .brand{
+ color:var(--purple);
  font-size:25px;
  font-weight:800;
- color:var(--purple);
 }
-.links{
- display:flex;
- gap:28px;
- font-size:15px;
-}
+.links{display:flex;gap:28px}
 .btn{
  display:inline-block;
  border:0;
- border-radius:7px;
- padding:12px 25px;
+ border-radius:9px;
+ padding:13px 25px;
  background:var(--purple);
  color:white;
  font-weight:600;
  text-align:center;
  transition:.2s;
 }
-.btn:hover{filter:brightness(1.12)}
+.btn:hover{filter:brightness(1.1)}
 .btn:disabled{opacity:.4}
 .secondary{
  background:var(--light);
@@ -81,6 +78,7 @@ nav{
  background:#fae7e7;
  color:#a13434;
 }
+.full{width:100%}
 .hero{
  min-height:calc(100svh - 75px);
  background:
@@ -98,7 +96,6 @@ nav{
 }
 .hero h1{
  font-size:clamp(65px,10vw,120px);
- font-weight:700;
  line-height:1.1;
  margin:15px 0;
  letter-spacing:-3px;
@@ -111,7 +108,6 @@ nav{
 .hero p{
  max-width:550px;
  font-size:18px;
- color:#f5f5f5;
  margin-bottom:35px;
 }
 .hero .btn{
@@ -121,76 +117,121 @@ nav{
 }
 .eyebrow{
  font-size:14px;
- font-weight:500;
- letter-spacing:1px;
+ font-weight:600;
  color:#9175a4;
+ letter-spacing:1px;
 }
 .hero .eyebrow{color:#f3edf7}
 .wrap{
  max-width:1200px;
  margin:auto;
- padding:90px 25px;
+ padding:85px 25px;
 }
 .heading{
- margin-bottom:38px;
  text-align:center;
+ margin-bottom:40px;
 }
 .heading h2{
  font-size:clamp(32px,5vw,48px);
- font-weight:600;
  color:var(--purple);
- margin:6px 0;
+ margin:5px 0;
+ font-weight:600;
 }
 .heading p{
- margin:0;
  color:var(--muted);
+ margin:0;
+}
+.treatments-section{
+ background:#eae7de;
 }
 .grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
- gap:20px;
+ gap:22px;
 }
 .card{
  background:white;
  border:1px solid #e7e1e9;
- border-radius:12px;
+ border-radius:16px;
  padding:28px;
  box-shadow:0 8px 25px #24132e06;
 }
 .treatment{
  display:flex;
  flex-direction:column;
+ position:relative;
+ overflow:hidden;
+ padding:32px;
+ min-height:300px;
+ border:1px solid #ffffff70;
  transition:.25s;
 }
 .treatment:hover{
- transform:translateY(-4px);
- box-shadow:0 15px 30px #24132e12;
+ transform:translateY(-5px);
+ box-shadow:0 18px 35px #24132e15;
+}
+.treatment::after{
+ content:"";
+ position:absolute;
+ width:220px;
+ height:220px;
+ border:1px solid #ffffff70;
+ border-radius:50%;
+ left:-90px;
+ top:-100px;
+ pointer-events:none;
+}
+.treatment.c0{background:#dce3d3}
+.treatment.c1{background:#e3d8eb}
+.treatment.c2{background:#eee0cb}
+.treatment.c3{background:#d1e3df}
+.treatment-icon{
+ width:62px;
+ height:62px;
+ border-radius:18px;
+ background:#ffffff70;
+ color:var(--purple);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin-bottom:18px;
+}
+.treatment-icon svg{
+ width:32px;
+ height:32px;
+ stroke-width:1.5;
 }
 .treatment h3{
- font-size:24px;
- margin:8px 0;
+ font-size:25px;
+ line-height:1.4;
+ margin:5px 0;
+ color:#352b3e;
 }
 .treatment p{
- color:var(--muted);
+ color:#56505b;
  flex:1;
-}
-.num{
- font-size:14px;
- color:#9b85ad;
- font-weight:600;
 }
 .details{
  display:flex;
- justify-content:space-between;
  align-items:center;
- border-top:1px solid #eae5ec;
- padding:16px 0;
- margin-top:15px;
+ justify-content:space-between;
+ border-top:1px solid #51366e25;
+ padding:15px 0;
+ margin-top:10px;
 }
 .price{
- font-size:25px;
+ font-size:30px;
  color:var(--purple);
  font-weight:700;
+}
+.duration{
+ display:flex;
+ align-items:center;
+ gap:7px;
+}
+.duration svg{
+ width:17px;
+ height:17px;
 }
 .about{
  min-height:100svh;
@@ -207,12 +248,8 @@ nav{
 .about h2{
  font-size:clamp(38px,6vw,65px);
  margin:12px 0;
- font-weight:600;
 }
-.about p{
- font-size:18px;
- color:#f4f4f4;
-}
+.about p{font-size:18px}
 .about .eyebrow{color:#e4d7ee}
 .values{
  display:grid;
@@ -220,12 +257,12 @@ nav{
  gap:25px;
  text-align:center;
 }
-.value{
- padding:20px 10px;
-}
-.value span{
- font-size:28px;
+.value{padding:20px 10px}
+.value svg{
+ width:34px;
+ height:34px;
  color:var(--purple);
+ stroke-width:1.5;
 }
 .value h3{
  color:var(--purple);
@@ -249,10 +286,103 @@ nav{
  font-size:clamp(35px,6vw,65px);
  font-weight:400;
 }
-.booking{
- max-width:850px;
- margin:auto;
+.booking-section{
+ background:#eae4ef;
 }
+.booking{
+ max-width:820px;
+ margin:auto;
+ padding:35px;
+}
+.progress{
+ display:flex;
+ align-items:flex-start;
+ margin-bottom:30px;
+}
+.progress-item{
+ flex:1;
+ text-align:center;
+ position:relative;
+ color:#99919f;
+ font-size:14px;
+}
+.progress-item:not(:last-child)::after{
+ content:"";
+ height:2px;
+ width:calc(100% - 44px);
+ background:#e4dce9;
+ position:absolute;
+ top:20px;
+ right:calc(50% + 22px);
+}
+.step-number{
+ position:relative;
+ z-index:1;
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#eeeaf1;
+ margin:0 auto 8px;
+ font-weight:700;
+}
+.progress-item.active{
+ color:var(--purple);
+ font-weight:700;
+}
+.progress-item.active .step-number{
+ background:var(--purple);
+ color:white;
+}
+.step-panel h3{
+ font-size:24px;
+ margin:15px 0 20px;
+}
+.choice{
+ width:100%;
+ text-align:right;
+ display:flex;
+ align-items:center;
+ gap:14px;
+ border:1px solid #e3dce8;
+ background:white;
+ color:var(--ink);
+ border-radius:12px;
+ padding:17px;
+ margin:10px 0;
+}
+.choice.selected{
+ background:#f0eaf6;
+ border:2px solid var(--purple);
+}
+.choice-text{flex:1}
+.choice-text strong{display:block}
+.choice-text small{color:var(--muted)}
+.choice-price{
+ color:var(--purple);
+ font-weight:700;
+ white-space:nowrap;
+}
+.radio-dot{
+ width:21px;
+ height:21px;
+ border:2px solid #c7b9d3;
+ border-radius:50%;
+ flex-shrink:0;
+}
+.choice.selected .radio-dot{
+ background:var(--purple);
+ box-shadow:inset 0 0 0 4px #f0eaf6;
+ border-color:var(--purple);
+}
+.actions{
+ display:flex;
+ gap:12px;
+ margin-top:25px;
+}
+.actions .btn{flex:1}
 .days,.slots{
  display:grid;
  grid-template-columns:repeat(7,minmax(0,1fr));
@@ -266,10 +396,9 @@ nav{
  border:1px solid #ded5e5;
  background:white;
  color:var(--purple);
- border-radius:8px;
+ border-radius:9px;
  padding:14px 3px;
  font-weight:600;
- transition:.15s;
 }
 .day{min-height:78px}
 .day small,.slot small{
@@ -282,15 +411,14 @@ nav{
 .slot:disabled{
  background:#efedef;
  color:#888;
- border-color:#e3e0e4;
 }
 .slot:disabled small{color:#888}
-.selected{
+.day.selected,.slot.selected{
  background:var(--purple);
  color:white;
  border-color:var(--purple);
 }
-.selected small{color:white}
+.slot.selected small{color:white}
 .week{
  display:flex;
  align-items:center;
@@ -307,14 +435,32 @@ input,select{
  padding:13px;
  background:#fcfbfd;
  border:1px solid #ded5e5;
- border-radius:7px;
+ border-radius:8px;
  color:var(--ink);
 }
 .notice{
- padding:15px;
+ padding:16px;
  background:#f0ebf5;
- border-radius:8px;
+ border-radius:10px;
  margin:18px 0;
+}
+.summary{
+ background:#f2eef6;
+ border-radius:12px;
+ padding:22px;
+ margin:20px 0;
+}
+.summary h4{
+ color:var(--purple);
+ font-size:20px;
+ margin:0 0 10px;
+}
+.summary-line{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ border-bottom:1px solid #ded5e5;
+ padding:8px 0;
 }
 .muted{color:var(--muted)}
 .hidden{display:none!important}
@@ -367,6 +513,8 @@ dialog::backdrop{
  .grid{grid-template-columns:1fr}
  .values{grid-template-columns:1fr 1fr}
  .card{padding:18px}
+ .treatment{padding:25px}
+ .booking{padding:18px}
  .days{gap:4px}
  .day{
  font-size:11px;
@@ -379,6 +527,9 @@ dialog::backdrop{
  }
  .week .btn{padding:8px 12px}
  .about p{font-size:16px}
+ .choice{padding:12px;gap:10px}
+ .choice-text strong{font-size:14px}
+ .progress-item{font-size:12px}
 }
 </style>
 </head>
@@ -409,7 +560,6 @@ dialog::backdrop{
 </span>
 
 <h1>מעסה ידיו</h1>
-
 <h2>מקשיב לגוף, נוגע בנשמה</h2>
 
 <p>
@@ -425,7 +575,9 @@ dialog::backdrop{
 </div>
 </section>
 
-<section class="wrap" id="treatments">
+<section class="treatments-section" id="treatments">
+
+<div class="wrap">
 
 <div class="heading">
 <span class="eyebrow">הטיפולים בקליניקה</span>
@@ -436,6 +588,7 @@ dialog::backdrop{
 <div class="grid" id="services"></div>
 <p id="serviceMessage"></p>
 
+</div>
 </section>
 
 <section class="about" id="about">
@@ -444,7 +597,6 @@ dialog::backdrop{
 <div class="about-content">
 
 <span class="eyebrow">נעים להכיר</span>
-
 <h2>משה נא אור</h2>
 
 <p>
@@ -469,7 +621,6 @@ dialog::backdrop{
 
 </div>
 </div>
-
 </section>
 
 <section class="wrap">
@@ -481,64 +632,97 @@ dialog::backdrop{
 <div class="values">
 
 <div class="value">
-<span>01</span>
+<i data-lucide="award"></i>
 <h3>מקצועיות</h3>
 <p>למעלה מעשור של ניסיון טיפולי.</p>
 </div>
 
 <div class="value">
-<span>02</span>
+<i data-lucide="ear"></i>
 <h3>הקשבה</h3>
 <p>הבנת הצרכים האישיים של המטופל.</p>
 </div>
 
 <div class="value">
-<span>03</span>
+<i data-lucide="heart-handshake"></i>
 <h3>התאמה אישית</h3>
 <p>בחירת הטיפול בהתאם לצורך.</p>
 </div>
 
 <div class="value">
-<span>04</span>
+<i data-lucide="leaf"></i>
 <h3>גוף ונפש</h3>
 <p>גישה הוליסטית לאדם כמכלול.</p>
 </div>
 
 </div>
-
 </section>
 
 <section class="nature">
 <h2>מקשיב לגוף, נוגע בנשמה</h2>
 </section>
 
-<section class="wrap" id="booking">
+<section class="booking-section" id="booking">
+
+<div class="wrap">
 
 <div class="heading">
 <span class="eyebrow">יומן הקליניקה</span>
 <h2>קביעת תור</h2>
-<p>בחר את הטיפול, היום והשעה המתאימים לך</p>
+<p>שלושה שלבים פשוטים לבחירת הטיפול שלך</p>
 </div>
 
 <div class="card booking">
 
-<label for="service">סוג הטיפול</label>
+<div class="progress">
 
-<select id="service">
-<option value="">בחר טיפול</option>
-</select>
+<div class="progress-item active" id="progress1">
+<div class="step-number">1</div>
+בחירת טיפול
+</div>
 
-<label>בחירת יום</label>
+<div class="progress-item" id="progress2">
+<div class="step-number">2</div>
+יום ושעה
+</div>
+
+<div class="progress-item" id="progress3">
+<div class="step-number">3</div>
+פרטי הזמנה
+</div>
+
+</div>
+
+<div class="step-panel" id="step1">
+
+<h3>איזה טיפול תרצה?</h3>
+
+<div id="serviceChoices"></div>
+
+<button class="btn full"
+id="continue1" disabled>
+המשך לבחירת מועד
+</button>
+
+</div>
+
+<div class="step-panel hidden" id="step2">
+
+<div class="notice" id="chosenService"></div>
+
+<h3>בחירת יום ושעה</h3>
 
 <div class="week">
 
-<button class="btn secondary" id="prev">
+<button class="btn secondary"
+id="prev" aria-label="שבוע קודם">
 ❯
 </button>
 
 <strong id="weekLabel"></strong>
 
-<button class="btn secondary" id="next">
+<button class="btn secondary"
+id="next" aria-label="שבוע הבא">
 ❮
 </button>
 
@@ -552,24 +736,70 @@ dialog::backdrop{
 
 <p id="slotMessage" class="muted"></p>
 
-<div id="selection" class="notice hidden"></div>
+<div class="actions">
 
-<div class="notice">
-מערכת ההזמנות נמצאת בבדיקות.
-לתיאום טיפול ניתן לפנות בטלפון.
+<button class="btn secondary" id="back1">
+חזרה
+</button>
+
+<button class="btn" id="continue2" disabled>
+המשך
+</button>
+
+</div>
 </div>
 
-<a class="btn" href="tel:0528656768">
-לתיאום טלפוני
+<div class="step-panel hidden" id="step3">
+
+<h3>סיכום ההזמנה</h3>
+
+<div class="summary" id="bookingSummary"></div>
+
+<div class="notice">
+מערכת ההזמנות עדיין נמצאת בבדיקות.
+אין צורך להזין פרטים אישיים אמיתיים.
+</div>
+
+<label for="customerName">שם מלא</label>
+
+<input id="customerName"
+placeholder="שם מלא"
+disabled>
+
+<label for="customerPhone">מספר טלפון</label>
+
+<input id="customerPhone"
+type="tel"
+placeholder="050-0000000"
+disabled>
+
+<div class="actions">
+
+<button class="btn secondary" id="back2">
+חזרה
+</button>
+
+<button class="btn" disabled>
+אישור הזמנה
+</button>
+
+</div>
+
+<a class="btn secondary full"
+style="margin-top:12px"
+href="tel:0528656768">
+לתיאום טיפול בטלפון
 </a>
 
+</div>
+
+</div>
 </div>
 </section>
 
 <section class="wrap contact" id="contact">
 
 <h2>יצירת קשר</h2>
-
 <p>מעסה ידיו · קליניקה ברותם</p>
 
 <a class="btn" href="tel:0528656768">
@@ -588,7 +818,6 @@ maaseyadav@gmail.com
 </p>
 
 </section>
-
 </main>
 
 <footer>
@@ -607,7 +836,6 @@ maaseyadav@gmail.com
 
 <div class="week">
 <h2>ניהול הקליניקה</h2>
-
 <button class="btn secondary" id="closeAdmin">
 סגור
 </button>
@@ -617,12 +845,14 @@ maaseyadav@gmail.com
 
 <label for="email">כתובת מייל</label>
 
-<input id="email" type="email"
+<input id="email"
+type="email"
 autocomplete="username">
 
 <label for="password">סיסמה</label>
 
-<input id="password" type="password"
+<input id="password"
+type="password"
 autocomplete="current-password">
 
 <p id="loginMessage"></p>
@@ -642,7 +872,6 @@ autocomplete="current-password">
 <h3>פתיחת שעות פעילות</h3>
 
 <label for="workDate">תאריך</label>
-
 <input id="workDate" type="date">
 
 <div class="grid">
@@ -676,7 +905,6 @@ value="17:00" step="1800">
 <div id="appointmentList"></div>
 
 </div>
-
 </dialog>
 
 <script>
@@ -689,9 +917,12 @@ const db=window.supabase.createClient(
 const $=id=>document.getElementById(id);
 
 let services=[];
+let selectedService=null;
+let selectedTime='';
 let date='';
 let req=0;
 let admin=false;
+let currentStep=1;
 
 const descriptions=[
  'עיסוי הוליסטי לכל הגוף באמצעות שמן, להרפיה ולהקלה על עומסים ומתחים.',
@@ -700,10 +931,29 @@ const descriptions=[
  'טיפול המתחיל בשיחה ובהבנת הכאב, ומשלב לפי הצורך מגע, דיקור מערבי ואלקטרואקופונקטורה.'
 ];
 
+const icons=[
+ 'leaf',
+ 'waves',
+ 'footprints',
+ 'flower-2'
+];
+
+function refreshIcons(){
+ if(window.lucide){
+ window.lucide.createIcons();
+ }
+}
+
 function el(tag,t='',c=''){
  const x=document.createElement(tag);
  x.textContent=t;
  x.className=c;
+ return x;
+}
+
+function icon(name){
+ const x=document.createElement('i');
+ x.setAttribute('data-lucide',name);
  return x;
 }
 
@@ -716,9 +966,7 @@ function btn(t,f,c='btn'){
 
 function today(){
  return new Intl.DateTimeFormat(
- 'sv-SE',{
- timeZone:'Asia/Jerusalem'
- }
+ 'sv-SE',{timeZone:'Asia/Jerusalem'}
  ).format(new Date());
 }
 
@@ -731,8 +979,7 @@ function day(n){
 function fmt(d,opts){
  return new Date(d+'T12:00:00Z')
  .toLocaleDateString('he-IL',{
- timeZone:'Asia/Jerusalem',
- ...opts
+ timeZone:'Asia/Jerusalem',...opts
  });
 }
 
@@ -747,18 +994,134 @@ $('workDate').min=today();
 $('workDate').max=day(90);
 $('workDate').value=today();
 
+function showStep(n){
+
+ if(n>1&&!selectedService)return;
+ if(n===3&&!selectedTime)return;
+
+ currentStep=n;
+
+ for(let i=1;i<=3;i++){
+
+ $('step'+i).classList.toggle(
+ 'hidden',i!==n
+ );
+
+ $('progress'+i).classList.toggle(
+ 'active',i<=n
+ );
+
+ }
+
+ if(n===2){
+
+ $('chosenService').textContent=
+ selectedService.name+' · '+
+ selectedService.duration+' דקות · '+
+ selectedService.price+' ₪';
+
+ renderDays();
+ loadSlots();
+
+ }
+
+ if(n===3)renderSummary();
+
+}
+
+function chooseService(s){
+
+ selectedService=s;
+ selectedTime='';
+
+ $('continue1').disabled=false;
+
+ renderChoices();
+
+}
+
+function renderChoices(){
+
+ $('serviceChoices').replaceChildren();
+
+ for(const s of services){
+
+ const selected=
+ selectedService&&
+ Number(selectedService.id)===Number(s.id);
+
+ const b=btn('',()=>{
+ chooseService(s);
+ },'choice'+(selected?' selected':''));
+
+ const text=el('div','','choice-text');
+
+ text.append(
+ el('strong',s.name),
+ el('small',s.duration+' דקות')
+ );
+
+ b.append(
+ el('span','','radio-dot'),
+ text,
+ el('span',s.price+' ₪','choice-price')
+ );
+
+ $('serviceChoices').append(b);
+
+ }
+
+}
+
+$('continue1').onclick=()=>showStep(2);
+$('continue2').onclick=()=>showStep(3);
+$('back1').onclick=()=>showStep(1);
+$('back2').onclick=()=>showStep(2);
+
+function renderSummary(){
+
+ const box=$('bookingSummary');
+
+ box.replaceChildren();
+
+ box.append(el('h4',selectedService.name));
+
+ const items=[
+ ['תאריך',fmt(date,{
+ weekday:'long',
+ day:'numeric',
+ month:'long'
+ })],
+ ['שעה',selectedTime],
+ ['משך הטיפול',selectedService.duration+' דקות'],
+ ['מחיר',selectedService.price+' ₪']
+ ];
+
+ for(const [k,v] of items){
+
+ const r=el('div','','summary-line');
+
+ r.append(
+ el('span',k),
+ el('strong',v)
+ );
+
+ box.append(r);
+
+ }
+
+}
+
 function renderDays(){
 
  $('days').replaceChildren();
 
  $('weekLabel').textContent=
  fmt(day(offset),{
- day:'numeric',
- month:'short'
+ day:'numeric',month:'short'
  })+' – '+
  fmt(day(offset+6),{
- day:'numeric',
- month:'short'
+ day:'numeric',month:'short'
  });
 
  $('prev').disabled=
@@ -779,14 +1142,14 @@ function renderDays(){
  const b=btn(names[i],()=>{
 
  date=d;
+ selectedTime='';
  renderDays();
  loadSlots();
 
  },'day'+(d===date?' selected':''));
 
  b.append(el('small',fmt(d,{
- day:'numeric',
- month:'numeric'
+ day:'numeric',month:'numeric'
  })));
 
  b.disabled=d<today()||d>day(90);
@@ -796,11 +1159,11 @@ function renderDays(){
  }
 
  $('slotTitle').textContent=
- 'שעות ליום '+fmt(date,{
+ 'שעות ל'+fmt(date,{
  weekday:'long',
  day:'numeric',
  month:'numeric'
- }).replace(/^יום /,'');
+ });
 
 }
 
@@ -809,8 +1172,8 @@ $('prev').onclick=()=>{
  if(offset<=firstWeekOffset)return;
 
  offset-=7;
-
  date=day(Math.max(0,offset));
+ selectedTime='';
 
  renderDays();
  loadSlots();
@@ -823,6 +1186,7 @@ $('next').onclick=()=>{
 
  offset+=7;
  date=day(offset);
+ selectedTime='';
 
  renderDays();
  loadSlots();
@@ -850,26 +1214,37 @@ async function loadServices(){
 
  $('services').replaceChildren();
 
- $('service').replaceChildren(
- new Option('בחר טיפול','')
- );
-
  for(const [i,s] of data.entries()){
 
- const c=el('article','','card treatment');
+ const c=el(
+ 'article','','card treatment c'+(i%4)
+ );
+
+ const symbol=el(
+ 'div','','treatment-icon'
+ );
+
+ symbol.append(icon(
+ icons[Number(s.id)-1]||'leaf'
+ ));
 
  const details=el('div','','details');
 
+ const duration=el('div','','duration');
+
+ duration.append(
+ icon('clock'),
+ el('span',s.duration+' דקות')
+ );
+
  details.append(
- el('span',s.duration+' דקות'),
+ duration,
  el('span',s.price+' ₪','price')
  );
 
  c.append(
 
- el('span',
- String(i+1).padStart(2,'0'),
- 'num'),
+ symbol,
 
  el('h3',s.name),
 
@@ -881,9 +1256,8 @@ async function loadServices(){
 
  btn('בחירת טיפול',()=>{
 
- $('service').value=s.id;
-
- loadSlots();
+ chooseService(s);
+ showStep(2);
 
  $('booking').scrollIntoView({
  behavior:'smooth'
@@ -895,18 +1269,10 @@ async function loadServices(){
 
  $('services').append(c);
 
- $('service').add(new Option(
- s.name+' – '+s.price+' ₪',
- s.id
- ));
-
  }
 
- if(data.length){
- $('service').value=data[0].id;
- }
-
- loadSlots();
+ renderChoices();
+ refreshIcons();
 
 }
 
@@ -914,13 +1280,10 @@ async function loadSlots(){
 
  const r=++req;
 
- const id=Number($('service').value);
-
  $('slots').replaceChildren();
+ $('continue2').disabled=true;
 
- $('selection').classList.add('hidden');
-
- if(!id){
+ if(!selectedService){
 
  $('slotMessage').textContent=
  'בחר טיפול כדי לראות שעות';
@@ -935,7 +1298,7 @@ async function loadSlots(){
  const {data,error}=await db.rpc(
  'get_slots',{
  p_date:date,
- p_service_id:id
+ p_service_id:Number(selectedService.id)
  });
 
  if(r!==req)return;
@@ -945,6 +1308,8 @@ async function loadSlots(){
  $('slotMessage').textContent=
  'שגיאה בטעינת השעות';
 
+ selectedTime='';
+
  return;
 
  }
@@ -953,6 +1318,8 @@ async function loadSlots(){
 
  $('slotMessage').textContent=
  'אין שעות פעילות ביום זה';
+
+ selectedTime='';
 
  return;
 
@@ -964,11 +1331,13 @@ async function loadSlots(){
 
  m.set(
  s.slot_time,
- Boolean(
- m.get(s.slot_time)||s.available
- )
+ Boolean(m.get(s.slot_time)||s.available)
  );
 
+ }
+
+ if(!m.get(selectedTime)){
+ selectedTime='';
  }
 
  $('slotMessage').textContent=
@@ -980,6 +1349,8 @@ async function loadSlots(){
 
  const b=btn(t,()=>{
 
+ selectedTime=t;
+
  document.querySelectorAll('.slot')
  .forEach(x=>
  x.classList.remove('selected')
@@ -987,42 +1358,29 @@ async function loadSlots(){
 
  b.classList.add('selected');
 
- const service=services.find(
- s=>Number(s.id)===id
- );
+ $('continue2').disabled=false;
 
- $('selection').textContent=
- service.name+' | '+
- fmt(date,{
- day:'numeric',
- month:'numeric'
- })+' | '+t;
-
- $('selection').classList.remove(
- 'hidden'
- );
-
- },'slot');
+ },'slot'+(
+ selectedTime===t&&a?' selected':''
+ ));
 
  b.disabled=!a;
 
  b.append(el(
- 'small',
- a?'פנוי':'תפוס'
+ 'small',a?'פנוי':'תפוס'
  ));
 
  $('slots').append(b);
 
  }
 
-}
+ $('continue2').disabled=!selectedTime;
 
-$('service').onchange=loadSlots;
+}
 
 $('openAdmin').onclick=()=>{
 
  $('adminDialog').showModal();
-
  checkAdmin();
 
 };
@@ -1071,7 +1429,6 @@ async function checkAdmin(){
  if(admin){
 
  $('loginMessage').textContent='';
-
  await refreshAdmin();
 
  }
@@ -1081,9 +1438,7 @@ async function checkAdmin(){
 $('login').onclick=async()=>{
 
  $('login').disabled=true;
-
- $('loginMessage').textContent=
- 'מתחבר...';
+ $('loginMessage').textContent='מתחבר...';
 
  try{
 
@@ -1091,7 +1446,6 @@ $('login').onclick=async()=>{
  await db.auth.signInWithPassword({
 
  email:$('email').value.trim(),
-
  password:$('password').value
 
  });
@@ -1128,7 +1482,6 @@ $('logout').onclick=async()=>{
  admin=false;
 
  $('appointmentList').replaceChildren();
-
  $('availabilityList').replaceChildren();
 
  checkAdmin();
@@ -1144,12 +1497,8 @@ $('addAvailability').onclick=async()=>{
  const e=$('endTime').value;
 
  if(
- !d||
- d<today()||
- d>day(90)||
- !s||
- !e||
- s>=e||
+ !d||d<today()||d>day(90)||
+ !s||!e||s>=e||
  ![s,e].every(t=>
  ['00','30'].includes(t.slice(3,5))
  )
@@ -1202,7 +1551,7 @@ $('addAvailability').onclick=async()=>{
 
  await refreshAdmin();
 
- loadSlots();
+ if(currentStep===2)loadSlots();
 
  }finally{
 
@@ -1272,7 +1621,7 @@ async function refreshAdmin(){
 
  refreshAdmin();
 
- loadSlots();
+ if(currentStep===2)loadSlots();
 
  }
 
@@ -1290,8 +1639,7 @@ async function refreshAdmin(){
  .from('appointments')
  .select('*')
  .eq('status','confirmed')
- .gte('starts_at',
- new Date().toISOString())
+ .gte('starts_at',new Date().toISOString())
  .order('starts_at');
 
  if(!admin)return;
@@ -1349,7 +1697,7 @@ async function refreshAdmin(){
 
  refreshAdmin();
 
- loadSlots();
+ if(currentStep===2)loadSlots();
 
  }
 
@@ -1366,10 +1714,9 @@ async function refreshAdmin(){
 }
 
 renderDays();
-
 loadServices();
+refreshIcons();
 
 </script>
-
 </body>
 </html>
