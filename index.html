@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="מעסה ידיו – משה נא אור. עיסוי וטיפול הוליסטי לגברים בקליניקה ברותם.">
+<title>מעסה ידיו | משה נא אור</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple:#452078;
+  --light:#f2edf8;
+  --ink:#282331;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  font-family:Heebo,Arial,sans-serif;
+  background:#fcfbfd;
+  color:var(--ink);
+  line-height:1.8;
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#ffffffed;
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #e9e1f0;
+}
+nav {
+  max-width:1100px;
+  margin:auto;
+  padding:15px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.brand {
+  color:var(--purple);
+  font-size:24px;
+  font-weight:800;
+}
+a {color:inherit;text-decoration:none}
+button,input,select {font:inherit}
+button {cursor:pointer}
+.btn {
+  display:inline-block;
+  border:0;
+  border-radius:12px;
+  padding:13px 25px;
+  background:var(--purple);
+  color:white;
+  font-weight:600;
+  transition:.2s;
+}
+.btn:hover {background:#613b92}
+.hero {
+  padding:95px 22px;
+  text-align:center;
+  background:radial-gradient(ellipse at top,#fff,transparent),
+  linear-gradient(140deg,#eee5fa,#dcd0ee);
+}
+.eyebrow {
+  color:var(--purple);
+  font-size:14px;
+  font-weight:600;
+}
+h1 {
+  font-size:clamp(42px,7vw,76px);
+  line-height:1.2;
+  color:var(--purple);
+  margin:15px 0;
+}
+.hero h2 {
+  font-weight:400;
+  font-size:clamp(21px,4vw,30px);
+  margin:12px 0;
+}
+.hero p {
+  max-width:550px;
+  margin:18px auto 28px;
+  color:#61566d;
+}
+section {
+  max-width:1100px;
+  padding:65px 22px;
+  margin:auto;
+}
+.heading {
+  text-align:center;
+  margin-bottom:32px;
+}
+.heading h2 {
+  font-size:32px;
+  color:var(--purple);
+  margin:0;
+}
+.heading p {color:#746b7e;margin:8px 0}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card {
+  background:white;
+  border:1px solid #e7dfef;
+  border-radius:20px;
+  padding:25px;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 6px 25px #45207808;
+}
+.number {
+  background:var(--light);
+  color:var(--purple);
+  width:45px;
+  height:45px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  font-weight:700;
+}
+.card h3 {font-size:21px;margin:16px 0 5px}
+.card p {color:#6a6273;font-size:15px;flex:1}
+.details {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:12px 0 18px;
+  border-top:1px solid #eee8f3;
+  padding-top:15px;
+}
+.price {font-size:25px;color:var(--purple);font-weight:700}
+.about {
+  background:var(--light);
+  border-radius:24px;
+  padding:35px;
+}
+.about h2 {color:var(--purple);font-size:30px;margin-top:0}
+.booking {
+  max-width:650px;
+  background:white;
+  border:1px solid #e7dfef;
+  border-radius:24px;
+  padding:30px;
+  margin:auto;
+}
+label {
+  display:block;
+  font-weight:600;
+  margin:16px 0 6px;
+}
+select,input {
+  width:100%;
+  border:1px solid #dcd2e6;
+  border-radius:10px;
+  padding:13px;
+  background:#fcfaff;
+  color:var(--ink);
+}
+.notice {
+  background:var(--light);
+  padding:16px;
+  border-radius:12px;
+  margin:20px 0;
+  font-size:14px;
+}
+.contact {text-align:center}
+.contact a {
+  display:inline-block;
+  margin:6px;
+}
+footer {
+  background:#302044;
+  color:#fff;
+  padding:30px 20px;
+  text-align:center;
+}
+footer p {margin:5px}
+@media(max-width:800px){
+  .grid {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+  .grid {grid-template-columns:1fr}
+  .hero {padding:65px 20px}
+  section {padding:40px 18px}
+  .brand {font-size:21px}
+  nav .btn {padding:9px 15px;font-size:14px}
+  .booking,.about {padding:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+  <a class="brand" href="#">מעסה ידיו</a>
+  <a class="btn" href="#booking">קביעת תור</a>
+</nav>
+</header>
+
+<main>
+<div class="hero">
+  <div class="eyebrow">משה נא אור | קליניקה ברותם</div>
+  <h1>מעסה ידיו</h1>
+  <h2>מקשיב לגוף, נוגע בנשמה</h2>
+  <p>עיסוי וטיפול הוליסטי לגברים. מרחב רגוע ומקצועי להקלה על כאבים, מתחים ועומסי היומיום.</p>
+  <a class="btn" href="#treatments">לבחירת טיפול</a>
+</div>
+
+<section id="treatments">
+  <div class="heading">
+    <h2>הטיפולים בקליניקה</h2>
+    <p>מגוון טיפולים בהתאמה אישית</p>
+  </div>
+  <div class="grid" id="services"></div>
+</section>
+
+<section id="about">
+  <div class="about">
+    <div class="eyebrow">נעים להכיר</div>
+    <h2>אני משה נא אור</h2>
+    <p>מטפל מוסמך בעל ניסיון של למעלה מעשור בליווי מטופלים בהתמודדות עם כאבים פיזיים, עומסים נפשיים והשפעות הלחץ של חיי היומיום.</p>
+    <p>הטיפול משלב מגע מקצועי, עיסוי, דיקור מערבי ואלקטרואקופונקטורה, במטרה לסייע בהקלה על כאבים, שרירים תפוסים ומתחים.</p>
+    <p>כל טיפול מותאם באופן אישי, מתוך הקשבה לצרכים של הגוף והנפש.</p>
+    <p>הקליניקה ממוקמת בביתי ביישוב רותם ומציעה סביבה רגועה, נעימה ודיסקרטית.</p>
+  </div>
+</section>
+
+<section>
+  <div class="heading">
+    <h2>הגישה שלי לטיפול</h2>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <h3>ניסיון ומקצועיות</h3>
+      <p>למעלה מעשור של ניסיון בליווי מטופלים ובמגוון שיטות טיפול.</p>
+    </article>
+    <article class="card">
+      <h3>התאמה אישית</h3>
+      <p>כל טיפול מותאם לצרכים, למצב ולמטרות של המטופל.</p>
+    </article>
+    <article class="card">
+      <h3>גוף ונפש</h3>
+      <p>גישה הוליסטית המתייחסת לאדם כמכלול.</p>
+    </article>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="heading">
+    <h2>קביעת תור</h2>
+    <p>בחר את הטיפול המתאים לך</p>
+  </div>
+  <div class="booking">
+    <label for="service">סוג הטיפול</label>
+    <select id="service">
+      <option value="">בחר טיפול</option>
+    </select>
+    <label for="date">תאריך מבוקש</label>
+    <input type="date" id="date">
+    <label for="time">שעה פנויה</label>
+    <select id="time" disabled>
+      <option>הזמינות עדיין לא מחוברת</option>
+    </select>
+    <div class="notice">
+      מערכת ההזמנות נמצאת בהקמה.
+      ניתן לתאם טיפול ישירות מול משה בטלפון.
+    </div>
+    <a class="btn" href="tel:0528656768">לתיאום טלפוני</a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="heading">
+    <h2>יצירת קשר</h2>
+    <p>קליניקת מעסה ידיו | רותם</p>
+  </div>
+  <a class="btn" href="tel:0528656768">052-8656768</a>
+  <a class="btn" href="https://wa.me/972528656768">וואטסאפ</a>
+  <p><a href="mailto:maaseyadav@gmail.com">maaseyadav@gmail.com</a></p>
+</section>
+</main>
+
+<footer>
+  <p><strong>מעסה ידיו – משה נא אור</strong></p>
+  <p>מקשיב לגוף, נוגע בנשמה</p>
+  <small>כל הזכויות שמורות</small>
+</footer>
+
+<script>
+const services = [
+  {
+    name:"עיסוי שוודי הוליסטי קלאסי",
+    duration:50,
+    price:300,
+    description:"עיסוי לכל הגוף באמצעות שמן, המיועד להקלה על לחץ ועומסים מצטברים."
+  },
+  {
+    name:"עיסוי גב, צוואר וכתפיים",
+    duration:30,
+    price:250,
+    description:"עיסוי ממוקד בחגורת הכתפיים, הצוואר והגב, המתאים בין היתר לעומסים הנובעים מישיבה ממושכת."
+  },
+  {
+    name:"עיסוי כפות רגליים",
+    duration:30,
+    price:250,
+    description:"עיסוי המתמקד בכפות הרגליים ומיועד להרפיה ולהקלה על עומסים וכאבי רגליים."
+  },
+  {
+    name:"טיפול במגע",
+    duration:45,
+    price:300,
+    description:"טיפול ממוקד במגע המותאם באופן אישי לבעיה או לכאב."
+  },
+  {
+    name:"דיקור מערבי",
+    duration:30,
+    price:250,
+    description:"טיפול ממוקד באמצעות דיקור מערבי, בהתאם להתאמה מקצועית."
+  },
+  {
+    name:"אלקטרואקופונקטורה",
+    duration:30,
+    price:300,
+    description:"טיפול המשלב דיקור וגירוי חשמלי מבוקר, בהתאם להתאמה מקצועית."
+  }
+];
+
+const container = document.getElementById("services");
+const select = document.getElementById("service");
+
+services.forEach((s,i)=>{
+  container.innerHTML += `
+    <article class="card">
+      <div class="number">0${i+1}</div>
+      <h3>${s.name}</h3>
+      <p>${s.description}</p>
+      <div class="details">
+        <span>${s.duration} דקות</span>
+        <span class="price">${s.price} ₪</span>
+      </div>
+      <button class="btn" onclick="chooseService(${i})">
+        בחירת טיפול
+      </button>
+    </article>
+  `;
+  select.add(new Option(
+    `${s.name} – ${s.price} ₪`,
+    String(i)
+  ));
+});
+
+function chooseService(i){
+  select.value=String(i);
+  document.getElementById("booking")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+const today=new Date();
+document.getElementById("date").min =
+  today.getFullYear()+"-"+
+  String(today.getMonth()+1).padStart(2,"0")+"-"+
+  String(today.getDate()).padStart(2,"0");
+</script>
+
+</body>
+</html>
