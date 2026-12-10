@@ -4,193 +4,254 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="מעסה ידיו – משה נא אור. עיסוי וטיפול הוליסטי לגברים בקליניקה ברותם.">
+<meta name="description" content="מעסה ידיו - משה נא אור. עיסוי וטיפול הוליסטי לגברים ברותם.">
 <title>מעסה ידיו | משה נא אור</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root {
-  --purple:#452078;
-  --light:#f2edf8;
-  --ink:#282331;
+:root{
+ --purple:#452078;
+ --light:#f3edf8;
+ --ink:#292331;
+ --muted:#746a80;
+ --border:#e5ddec;
 }
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
-  margin:0;
-  font-family:Heebo,Arial,sans-serif;
-  background:#fcfbfd;
-  color:var(--ink);
-  line-height:1.8;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ margin:0;
+ font-family:Heebo,Arial,sans-serif;
+ color:var(--ink);
+ background:#fcfbfd;
+ line-height:1.8;
 }
-header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:#ffffffed;
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid #e9e1f0;
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+header{
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:#ffffffed;
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--border);
 }
-nav {
-  max-width:1100px;
-  margin:auto;
-  padding:15px 22px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
+nav{
+ max-width:1150px;
+ margin:auto;
+ padding:16px 22px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
 }
-.brand {
-  color:var(--purple);
-  font-size:24px;
-  font-weight:800;
+.brand{
+ font-size:25px;
+ font-weight:800;
+ color:var(--purple);
 }
-a {color:inherit;text-decoration:none}
-button,input,select {font:inherit}
-button {cursor:pointer}
-.btn {
-  display:inline-block;
-  border:0;
-  border-radius:12px;
-  padding:13px 25px;
-  background:var(--purple);
-  color:white;
-  font-weight:600;
-  transition:.2s;
+.btn{
+ display:inline-block;
+ background:var(--purple);
+ color:white;
+ border:0;
+ border-radius:12px;
+ padding:12px 23px;
+ font-weight:600;
+ text-align:center;
 }
-.btn:hover {background:#613b92}
-.hero {
-  padding:95px 22px;
-  text-align:center;
-  background:radial-gradient(ellipse at top,#fff,transparent),
-  linear-gradient(140deg,#eee5fa,#dcd0ee);
+.btn:hover{background:#603a92}
+.secondary{
+ background:var(--light);
+ color:var(--purple);
 }
-.eyebrow {
-  color:var(--purple);
-  font-size:14px;
-  font-weight:600;
+.danger{
+ background:#fbeaea;
+ color:#a92b35;
 }
-h1 {
-  font-size:clamp(42px,7vw,76px);
-  line-height:1.2;
-  color:var(--purple);
-  margin:15px 0;
+.hero{
+ text-align:center;
+ padding:90px 22px;
+ background:radial-gradient(ellipse at top,#fff,transparent),
+ linear-gradient(145deg,#eee5f8,#d9c9ed);
 }
-.hero h2 {
-  font-weight:400;
-  font-size:clamp(21px,4vw,30px);
-  margin:12px 0;
+.eyebrow{
+ color:var(--purple);
+ font-size:14px;
+ font-weight:600;
 }
-.hero p {
-  max-width:550px;
-  margin:18px auto 28px;
-  color:#61566d;
+h1{
+ font-size:clamp(48px,8vw,85px);
+ line-height:1.2;
+ color:var(--purple);
+ margin:16px 0;
 }
-section {
-  max-width:1100px;
-  padding:65px 22px;
-  margin:auto;
+.hero h2{font-weight:400;margin:10px}
+.hero p{
+ max-width:580px;
+ margin:20px auto 30px;
+ color:#62576d;
 }
-.heading {
-  text-align:center;
-  margin-bottom:32px;
+section{
+ max-width:1100px;
+ margin:auto;
+ padding:55px 22px;
 }
-.heading h2 {
-  font-size:32px;
-  color:var(--purple);
-  margin:0;
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{
+ font-size:32px;
+ color:var(--purple);
+ margin:0;
 }
-.heading p {color:#746b7e;margin:8px 0}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
+.heading p{color:var(--muted);margin:8px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:18px;
 }
-.card {
-  background:white;
-  border:1px solid #e7dfef;
-  border-radius:20px;
-  padding:25px;
-  display:flex;
-  flex-direction:column;
-  box-shadow:0 6px 25px #45207808;
+.card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:20px;
+ padding:26px;
+ box-shadow:0 6px 25px #45207808;
 }
-.number {
-  background:var(--light);
-  color:var(--purple);
-  width:45px;
-  height:45px;
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  font-weight:700;
+.treatment{
+ display:flex;
+ flex-direction:column;
 }
-.card h3 {font-size:21px;margin:16px 0 5px}
-.card p {color:#6a6273;font-size:15px;flex:1}
-.details {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:12px 0 18px;
-  border-top:1px solid #eee8f3;
-  padding-top:15px;
+.treatment p{flex:1;color:var(--muted)}
+.number{
+ color:var(--purple);
+ background:var(--light);
+ width:44px;
+ height:44px;
+ border-radius:12px;
+ display:grid;
+ place-items:center;
+ font-weight:700;
 }
-.price {font-size:25px;color:var(--purple);font-weight:700}
-.about {
-  background:var(--light);
-  border-radius:24px;
-  padding:35px;
+.details{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-top:1px solid var(--border);
+ padding:16px 0;
 }
-.about h2 {color:var(--purple);font-size:30px;margin-top:0}
-.booking {
-  max-width:650px;
-  background:white;
-  border:1px solid #e7dfef;
-  border-radius:24px;
-  padding:30px;
-  margin:auto;
+.price{
+ color:var(--purple);
+ font-size:25px;
+ font-weight:700;
 }
-label {
-  display:block;
-  font-weight:600;
-  margin:16px 0 6px;
+.about{
+ background:var(--light);
+ border-radius:24px;
+ padding:35px;
 }
-select,input {
-  width:100%;
-  border:1px solid #dcd2e6;
-  border-radius:10px;
-  padding:13px;
-  background:#fcfaff;
-  color:var(--ink);
+.about h2{color:var(--purple);margin-top:0}
+.booking{
+ max-width:650px;
+ margin:auto;
 }
-.notice {
-  background:var(--light);
-  padding:16px;
-  border-radius:12px;
-  margin:20px 0;
-  font-size:14px;
+label{
+ display:block;
+ font-weight:600;
+ margin:15px 0 6px;
 }
-.contact {text-align:center}
-.contact a {
-  display:inline-block;
-  margin:6px;
+input,select{
+ width:100%;
+ padding:12px;
+ border:1px solid var(--border);
+ border-radius:10px;
+ background:#fcfaff;
+ color:var(--ink);
 }
-footer {
-  background:#302044;
-  color:#fff;
-  padding:30px 20px;
-  text-align:center;
+.slots{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+ margin:15px 0;
 }
-footer p {margin:5px}
-@media(max-width:800px){
-  .grid {grid-template-columns:repeat(2,1fr)}
+.slot{
+ border:1px solid #b9a6d3;
+ border-radius:12px;
+ padding:12px 5px;
+ background:white;
+ color:var(--purple);
+ font-weight:700;
 }
-@media(max-width:520px){
-  .grid {grid-template-columns:1fr}
-  .hero {padding:65px 20px}
-  section {padding:40px 18px}
-  .brand {font-size:21px}
-  nav .btn {padding:9px 15px;font-size:14px}
-  .booking,.about {padding:22px}
+.slot small{
+ display:block;
+ font-weight:400;
+ color:#28764d;
+}
+.slot:disabled{
+ background:#eeeaf1;
+ color:#777;
+ border-color:#ddd;
+ opacity:1;
+}
+.slot:disabled small{color:#777}
+.slot.selected{
+ background:var(--purple);
+ color:white;
+}
+.slot.selected small{color:white}
+.notice{
+ background:var(--light);
+ border-radius:12px;
+ padding:14px;
+ margin:15px 0;
+ font-size:14px;
+}
+.contact{text-align:center}
+.contact .btn{margin:5px}
+footer{
+ text-align:center;
+ background:#302044;
+ color:white;
+ padding:30px 20px;
+}
+.admin-link{
+ background:none;
+ border:0;
+ color:#e3d7ef;
+ font-size:12px;
+}
+dialog{
+ width:min(95%,850px);
+ max-height:90vh;
+ overflow:auto;
+ border:0;
+ border-radius:20px;
+ padding:24px;
+ color:var(--ink);
+}
+dialog::backdrop{background:#241630a8}
+.admin-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.admin-top h2{color:var(--purple)}
+.admin-row{
+ border:1px solid var(--border);
+ padding:15px;
+ border-radius:12px;
+ margin:10px 0;
+ overflow-wrap:anywhere;
+}
+.admin-row button{margin-top:8px}
+.hidden{display:none!important}
+.message{font-size:14px;color:var(--muted)}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr}
+ .hero{padding:65px 20px}
+ section{padding:35px 16px}
+ .card,.about{padding:20px}
+ .brand{font-size:21px}
+ nav .btn{padding:9px 15px}
 }
 </style>
 </head>
@@ -198,176 +259,613 @@ footer p {margin:5px}
 
 <header>
 <nav>
-  <a class="brand" href="#">מעסה ידיו</a>
-  <a class="btn" href="#booking">קביעת תור</a>
+<a class="brand" href="#">מעסה ידיו</a>
+<a class="btn" href="#booking">קביעת תור</a>
 </nav>
 </header>
 
 <main>
 <div class="hero">
-  <div class="eyebrow">משה נא אור | קליניקה ברותם</div>
-  <h1>מעסה ידיו</h1>
-  <h2>מקשיב לגוף, נוגע בנשמה</h2>
-  <p>עיסוי וטיפול הוליסטי לגברים. מרחב רגוע ומקצועי להקלה על כאבים, מתחים ועומסי היומיום.</p>
-  <a class="btn" href="#treatments">לבחירת טיפול</a>
+<div class="eyebrow">משה נא אור | קליניקה ברותם</div>
+<h1>מעסה ידיו</h1>
+<h2>מקשיב לגוף, נוגע בנשמה</h2>
+<p>עיסוי וטיפול הוליסטי לגברים.
+מרחב רגוע ומקצועי להקלה על כאבים,
+מתחים ועומסי היומיום.</p>
+<a class="btn" href="#treatments">לבחירת טיפול</a>
 </div>
 
 <section id="treatments">
-  <div class="heading">
-    <h2>הטיפולים בקליניקה</h2>
-    <p>מגוון טיפולים בהתאמה אישית</p>
-  </div>
-  <div class="grid" id="services"></div>
+<div class="heading">
+<h2>הטיפולים בקליניקה</h2>
+<p>טיפול מקצועי בהתאמה אישית</p>
+</div>
+<div class="grid" id="services"></div>
+<p id="serviceMessage" class="message"></p>
 </section>
 
 <section id="about">
-  <div class="about">
-    <div class="eyebrow">נעים להכיר</div>
-    <h2>אני משה נא אור</h2>
-    <p>מטפל מוסמך בעל ניסיון של למעלה מעשור בליווי מטופלים בהתמודדות עם כאבים פיזיים, עומסים נפשיים והשפעות הלחץ של חיי היומיום.</p>
-    <p>הטיפול משלב מגע מקצועי, עיסוי, דיקור מערבי ואלקטרואקופונקטורה, במטרה לסייע בהקלה על כאבים, שרירים תפוסים ומתחים.</p>
-    <p>כל טיפול מותאם באופן אישי, מתוך הקשבה לצרכים של הגוף והנפש.</p>
-    <p>הקליניקה ממוקמת בביתי ביישוב רותם ומציעה סביבה רגועה, נעימה ודיסקרטית.</p>
-  </div>
+<div class="about">
+<div class="eyebrow">נעים להכיר</div>
+<h2>אני משה נא אור</h2>
+<p>מטפל מוסמך בעל ניסיון של למעלה מעשור
+בליווי מטופלים בהתמודדות עם כאבים פיזיים,
+עומסים נפשיים והשפעות הלחץ של חיי היומיום.</p>
+<p>אני משלב מגע מקצועי, עיסוי, דיקור מערבי
+ואלקטרואקופונקטורה, במטרה לסייע בהקלה
+על כאבים, שרירים תפוסים ומתחים.</p>
+<p>כל טיפול מותאם באופן אישי, מתוך הקשבה
+לצרכים של הגוף והנפש.</p>
+<p>הטיפולים מתקיימים בקליניקה בביתי ביישוב
+רותם, בסביבה רגועה, נעימה ודיסקרטית.</p>
+</div>
 </section>
 
 <section>
-  <div class="heading">
-    <h2>הגישה שלי לטיפול</h2>
-  </div>
-  <div class="grid">
-    <article class="card">
-      <h3>ניסיון ומקצועיות</h3>
-      <p>למעלה מעשור של ניסיון בליווי מטופלים ובמגוון שיטות טיפול.</p>
-    </article>
-    <article class="card">
-      <h3>התאמה אישית</h3>
-      <p>כל טיפול מותאם לצרכים, למצב ולמטרות של המטופל.</p>
-    </article>
-    <article class="card">
-      <h3>גוף ונפש</h3>
-      <p>גישה הוליסטית המתייחסת לאדם כמכלול.</p>
-    </article>
-  </div>
+<div class="heading">
+<h2>הגישה שלי לטיפול</h2>
+</div>
+<div class="grid">
+<div class="card">
+<h3>ניסיון ומקצועיות</h3>
+<p>למעלה מעשור של ניסיון בעבודה עם מטופלים.</p>
+</div>
+<div class="card">
+<h3>התאמה אישית</h3>
+<p>כל טיפול מותאם לצרכים ולמטרות של המטופל.</p>
+</div>
+<div class="card">
+<h3>גוף ונפש</h3>
+<p>גישה הוליסטית המתייחסת לאדם כמכלול.</p>
+</div>
+<div class="card">
+<h3>מגוון שיטות טיפול</h3>
+<p>שילוב שיטות טיפול בהתאם לצורך האישי.</p>
+</div>
+</div>
 </section>
 
 <section id="booking">
-  <div class="heading">
-    <h2>קביעת תור</h2>
-    <p>בחר את הטיפול המתאים לך</p>
-  </div>
-  <div class="booking">
-    <label for="service">סוג הטיפול</label>
-    <select id="service">
-      <option value="">בחר טיפול</option>
-    </select>
-    <label for="date">תאריך מבוקש</label>
-    <input type="date" id="date">
-    <label for="time">שעה פנויה</label>
-    <select id="time" disabled>
-      <option>הזמינות עדיין לא מחוברת</option>
-    </select>
-    <div class="notice">
-      מערכת ההזמנות נמצאת בהקמה.
-      ניתן לתאם טיפול ישירות מול משה בטלפון.
-    </div>
-    <a class="btn" href="tel:0528656768">לתיאום טלפוני</a>
-  </div>
+<div class="heading">
+<h2>קביעת תור</h2>
+<p>בחר טיפול, תאריך ושעה</p>
+</div>
+
+<div class="card booking">
+<label for="service">סוג הטיפול</label>
+<select id="service">
+<option value="">בחר טיפול</option>
+</select>
+
+<label for="date">תאריך</label>
+<input type="date" id="date">
+
+<label>בחירת שעה</label>
+<div id="slots" class="slots"></div>
+<p class="message" id="slotMessage">
+בחר טיפול ותאריך להצגת שעות.
+</p>
+
+<div id="bookingDetails" class="hidden">
+<div id="selection" class="notice"></div>
+</div>
+
+<div class="notice">
+מערכת התורים נמצאת כרגע בבדיקות.
+לתיאום טיפול ניתן ליצור קשר ישירות.
+</div>
+<a class="btn" href="tel:0528656768">
+לתיאום טלפוני
+</a>
+</div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="heading">
-    <h2>יצירת קשר</h2>
-    <p>קליניקת מעסה ידיו | רותם</p>
-  </div>
-  <a class="btn" href="tel:0528656768">052-8656768</a>
-  <a class="btn" href="https://wa.me/972528656768">וואטסאפ</a>
-  <p><a href="mailto:maaseyadav@gmail.com">maaseyadav@gmail.com</a></p>
+<section class="contact">
+<div class="heading">
+<h2>יצירת קשר</h2>
+<p>מעסה ידיו | רותם</p>
+</div>
+<a class="btn" href="tel:0528656768">
+052-8656768
+</a>
+<a class="btn secondary"
+href="https://wa.me/972528656768">
+וואטסאפ
+</a>
+<p>
+<a href="mailto:maaseyadav@gmail.com">
+maaseyadav@gmail.com
+</a>
+</p>
 </section>
 </main>
 
 <footer>
-  <p><strong>מעסה ידיו – משה נא אור</strong></p>
-  <p>מקשיב לגוף, נוגע בנשמה</p>
-  <small>כל הזכויות שמורות</small>
+<strong>מעסה ידיו – משה נא אור</strong>
+<p>מקשיב לגוף, נוגע בנשמה</p>
+<button class="admin-link" id="openAdmin">
+כניסת מנהל
+</button>
 </footer>
 
+<dialog id="adminDialog">
+<div class="admin-top">
+<h2>ניהול הקליניקה</h2>
+<button class="btn secondary" id="closeAdmin">
+סגור
+</button>
+</div>
+
+<div id="loginPanel">
+<label for="email">כתובת מייל</label>
+<input id="email" type="email"
+autocomplete="username">
+<label for="password">סיסמה</label>
+<input id="password" type="password"
+autocomplete="current-password">
+<br><br>
+<button class="btn" id="login">התחברות</button>
+<p id="loginMessage" class="message"></p>
+</div>
+
+<div id="adminPanel" class="hidden">
+<button class="btn secondary" id="logout">
+התנתקות
+</button>
+
+<h3>פתיחת שעות פעילות</h3>
+
+<label for="workDate">תאריך</label>
+<input id="workDate" type="date">
+
+<div class="grid">
+<div>
+<label for="startTime">משעה</label>
+<input id="startTime" type="time"
+value="09:00" step="1800">
+</div>
+<div>
+<label for="endTime">עד שעה</label>
+<input id="endTime" type="time"
+value="17:00" step="1800">
+</div>
+</div>
+
+<br>
+<button class="btn" id="addAvailability">
+פתיחת שעות
+</button>
+
+<p id="adminMessage" class="message"></p>
+
+<h3>ימי פעילות פתוחים</h3>
+<div id="availabilityList"></div>
+
+<h3>תורים עתידיים</h3>
+<div id="appointmentList"></div>
+
+</div>
+</dialog>
+
 <script>
-const services = [
-  {
-    name:"עיסוי שוודי הוליסטי קלאסי",
-    duration:50,
-    price:300,
-    description:"עיסוי לכל הגוף באמצעות שמן, המיועד להקלה על לחץ ועומסים מצטברים."
-  },
-  {
-    name:"עיסוי גב, צוואר וכתפיים",
-    duration:30,
-    price:250,
-    description:"עיסוי ממוקד בחגורת הכתפיים, הצוואר והגב, המתאים בין היתר לעומסים הנובעים מישיבה ממושכת."
-  },
-  {
-    name:"עיסוי כפות רגליים",
-    duration:30,
-    price:250,
-    description:"עיסוי המתמקד בכפות הרגליים ומיועד להרפיה ולהקלה על עומסים וכאבי רגליים."
-  },
-  {
-    name:"טיפול במגע",
-    duration:45,
-    price:300,
-    description:"טיפול ממוקד במגע המותאם באופן אישי לבעיה או לכאב."
-  },
-  {
-    name:"דיקור מערבי",
-    duration:30,
-    price:250,
-    description:"טיפול ממוקד באמצעות דיקור מערבי, בהתאם להתאמה מקצועית."
-  },
-  {
-    name:"אלקטרואקופונקטורה",
-    duration:30,
-    price:300,
-    description:"טיפול המשלב דיקור וגירוי חשמלי מבוקר, בהתאם להתאמה מקצועית."
+const db = window.supabase.createClient(
+ "https://ictrmztrvbdnvgztgpzr.supabase.co",
+ "sb_publishable_vKwyWm81GKt9LoeHtAtzJQ_hg-sbZpZ"
+);
+
+const $ = id => document.getElementById(id);
+
+let services = [];
+let selectedTime = "";
+let requestNumber = 0;
+let adminAllowed = false;
+
+const descriptions = {
+ 1:"עיסוי לכל הגוף באמצעות שמן, המיועד להקלה על לחץ ועומסים מצטברים.",
+ 2:"עיסוי ממוקד בחגורת הכתפיים, הצוואר והגב, בין היתר להקלה על עומסים הנובעים מישיבה ממושכת.",
+ 3:"עיסוי המתמקד בכפות הרגליים ומיועד להרפיה ולהקלה על עומסים וכאבי רגליים.",
+ 4:"טיפול אישי המתחיל בשיחה ובהבנת הכאב. בהתאם לצורך, ניתן לשלב מגע, דיקור מערבי ואלקטרואקופונקטורה."
+};
+
+function todayIsrael(){
+ const parts = new Intl.DateTimeFormat(
+  "en-GB",{
+   timeZone:"Asia/Jerusalem",
+   year:"numeric",month:"2-digit",day:"2-digit"
   }
-];
-
-const container = document.getElementById("services");
-const select = document.getElementById("service");
-
-services.forEach((s,i)=>{
-  container.innerHTML += `
-    <article class="card">
-      <div class="number">0${i+1}</div>
-      <h3>${s.name}</h3>
-      <p>${s.description}</p>
-      <div class="details">
-        <span>${s.duration} דקות</span>
-        <span class="price">${s.price} ₪</span>
-      </div>
-      <button class="btn" onclick="chooseService(${i})">
-        בחירת טיפול
-      </button>
-    </article>
-  `;
-  select.add(new Option(
-    `${s.name} – ${s.price} ₪`,
-    String(i)
-  ));
-});
-
-function chooseService(i){
-  select.value=String(i);
-  document.getElementById("booking")
-    .scrollIntoView({behavior:"smooth"});
+ ).formatToParts(new Date());
+ const get = type =>
+  parts.find(p=>p.type===type).value;
+ return `${get("year")}-${get("month")}-${get("day")}`;
 }
 
-const today=new Date();
-document.getElementById("date").min =
-  today.getFullYear()+"-"+
-  String(today.getMonth()+1).padStart(2,"0")+"-"+
-  String(today.getDate()).padStart(2,"0");
-</script>
+$("date").min=todayIsrael();
+$("workDate").min=todayIsrael();
+$("workDate").value=todayIsrael();
 
+function node(tag,text,className){
+ const el=document.createElement(tag);
+ el.textContent=text;
+ if(className) el.className=className;
+ return el;
+}
+
+function button(text,action,className="btn"){
+ const b=node("button",text,className);
+ b.onclick=action;
+ return b;
+}
+
+async function loadServices(){
+ const {data,error}=await db
+  .from("services")
+  .select("id,name,duration,price")
+  .eq("active",true)
+  .order("id");
+
+ if(error){
+  $("serviceMessage").textContent=
+   "לא ניתן לטעון את הטיפולים כרגע.";
+  return;
+ }
+
+ services=data;
+ $("services").replaceChildren();
+ $("service").replaceChildren(
+  new Option("בחר טיפול","")
+ );
+
+ services.forEach((s,i)=>{
+  const card=node("article","","card treatment");
+
+  card.append(
+   node("div",String(i+1).padStart(2,"0"),"number"),
+   node("h3",s.name),
+   node("p",descriptions[s.id]||"טיפול בהתאמה אישית.")
+  );
+
+  const details=node("div","","details");
+  details.append(
+   node("span",s.duration+" דקות"),
+   node("span",s.price+" ₪","price")
+  );
+
+  card.append(details,button("בחירת טיפול",()=>{
+   $("service").value=String(s.id);
+   loadSlots();
+   $("booking").scrollIntoView({behavior:"smooth"});
+  }));
+
+  $("services").append(card);
+
+  $("service").add(new Option(
+   `${s.name} – ${s.price} ₪`,
+   s.id
+  ));
+ });
+}
+
+async function loadSlots(){
+ const current=++requestNumber;
+ selectedTime="";
+ $("slots").replaceChildren();
+ $("bookingDetails").classList.add("hidden");
+
+ const service=Number($("service").value);
+ const date=$("date").value;
+
+ if(!service||!date){
+  $("slotMessage").textContent=
+   "בחר טיפול ותאריך להצגת שעות.";
+  return;
+ }
+
+ $("slotMessage").textContent="טוען שעות...";
+
+ const {data,error}=await db.rpc("get_slots",{
+  p_date:date,
+  p_service_id:service
+ });
+
+ if(current!==requestNumber)return;
+
+ if(error){
+  $("slotMessage").textContent=
+   "אירעה שגיאה בטעינת השעות.";
+  return;
+ }
+
+ if(!data.length){
+  $("slotMessage").textContent=
+   "אין שעות פעילות בתאריך זה.";
+  return;
+ }
+
+ $("slotMessage").textContent=
+  "בחר שעה פנויה.";
+
+ const unique=new Map();
+
+ data.forEach(s=>{
+  unique.set(
+   s.slot_time,
+   Boolean(unique.get(s.slot_time)||s.available)
+  );
+ });
+
+ for(const [time,available] of unique){
+  const b=node("button",time,"slot");
+  b.append(node("small",available?"פנוי":"תפוס"));
+  b.disabled=!available;
+
+  b.onclick=()=>{
+   selectedTime=time;
+   document.querySelectorAll(".slot")
+    .forEach(el=>el.classList.remove("selected"));
+
+   b.classList.add("selected");
+
+   const s=services.find(x=>x.id===service);
+
+   $("selection").textContent=
+    `${s.name} | ${date} | ${time} | ${s.price} ₪`;
+
+   $("bookingDetails").classList.remove("hidden");
+  };
+
+  $("slots").append(b);
+ }
+}
+
+$("service").onchange=loadSlots;
+$("date").onchange=loadSlots;
+
+$("openAdmin").onclick=async()=>{
+ $("adminDialog").showModal();
+ await checkAdmin();
+};
+
+$("closeAdmin").onclick=()=>{
+ $("adminDialog").close();
+};
+
+async function checkAdmin(){
+ const {data:{session}}=await db.auth.getSession();
+
+ adminAllowed=false;
+
+ if(session){
+  const {data,error}=await db.rpc("is_admin");
+  adminAllowed=!error&&data===true;
+ }
+
+ $("loginPanel").classList.toggle(
+  "hidden",adminAllowed
+ );
+
+ $("adminPanel").classList.toggle(
+  "hidden",!adminAllowed
+ );
+
+ if(adminAllowed){
+  await refreshAdmin();
+ }else if(session){
+  await db.auth.signOut();
+  $("loginMessage").textContent=
+   "לחשבון זה אין הרשאות ניהול.";
+ }
+}
+
+$("login").onclick=async()=>{
+ $("login").disabled=true;
+ $("loginMessage").textContent="מתחבר...";
+
+ try{
+  const {error}=await db.auth.signInWithPassword({
+   email:$("email").value.trim(),
+   password:$("password").value
+  });
+
+  $("password").value="";
+
+  if(error){
+   $("loginMessage").textContent=
+    "המייל או הסיסמה אינם תקינים.";
+   return;
+  }
+
+  $("loginMessage").textContent="";
+  await checkAdmin();
+
+ }finally{
+  $("login").disabled=false;
+ }
+};
+
+$("logout").onclick=async()=>{
+ await db.auth.signOut();
+ adminAllowed=false;
+ $("availabilityList").replaceChildren();
+ $("appointmentList").replaceChildren();
+ await checkAdmin();
+};
+
+$("addAvailability").onclick=async()=>{
+ if(!adminAllowed)return;
+
+ const date=$("workDate").value;
+ const start=$("startTime").value;
+ const end=$("endTime").value;
+
+ if(!date||!start||!end||
+    date<todayIsrael()||start>=end){
+  $("adminMessage").textContent=
+   "יש להזין תאריך ושעות תקינים.";
+  return;
+ }
+
+ if(!["00","30"].includes(start.slice(3,5))||
+    !["00","30"].includes(end.slice(3,5))){
+  $("adminMessage").textContent=
+   "יש לבחור שעות עגולות או חצאי שעות.";
+  return;
+ }
+
+ $("addAvailability").disabled=true;
+
+ try{
+  const {data:existing,error:readError}=await db
+   .from("availability")
+   .select("id,start_time,end_time")
+   .eq("work_date",date);
+
+  if(readError){
+   $("adminMessage").textContent=
+    "לא ניתן לבדוק שעות קיימות.";
+   return;
+  }
+
+  if(existing.some(a=>
+   a.start_time.slice(0,5)<end &&
+   a.end_time.slice(0,5)>start
+  )){
+   $("adminMessage").textContent=
+    "קיימות שעות פעילות חופפות ביום זה.";
+   return;
+  }
+
+  const {error}=await db
+   .from("availability")
+   .insert({
+    work_date:date,
+    start_time:start,
+    end_time:end
+   });
+
+  $("adminMessage").textContent=error?
+   "לא ניתן לפתוח את השעות.":
+   "שעות הפעילות נפתחו בהצלחה.";
+
+  await refreshAdmin();
+  await loadSlots();
+
+ }finally{
+  $("addAvailability").disabled=false;
+ }
+};
+
+async function refreshAdmin(){
+ if(!adminAllowed)return;
+
+ const {data:days,error:daysError}=await db
+  .from("availability")
+  .select("*")
+  .gte("work_date",todayIsrael())
+  .order("work_date")
+  .order("start_time");
+
+ $("availabilityList").replaceChildren();
+
+ if(daysError){
+  $("availabilityList").textContent=
+   "שגיאה בטעינת ימי הפעילות.";
+ }else if(!days.length){
+  $("availabilityList").textContent=
+   "עדיין אין ימי פעילות פתוחים.";
+ }else{
+  days.forEach(d=>{
+   const row=node("div","","admin-row");
+
+   row.append(node("strong",
+    `${d.work_date} | ${d.start_time.slice(0,5)}–${d.end_time.slice(0,5)}`
+   ));
+
+   row.append(document.createElement("br"));
+
+   row.append(button("סגירת שעות",async()=>{
+    if(!confirm(
+     "לסגור שעות אלו להזמנות חדשות? תורים קיימים לא יבוטלו."
+    ))return;
+
+    const {error}=await db
+     .from("availability")
+     .delete()
+     .eq("id",d.id);
+
+    if(error){
+     alert("לא ניתן לסגור את השעות.");
+     return;
+    }
+
+    await refreshAdmin();
+    await loadSlots();
+
+   },"btn danger"));
+
+   $("availabilityList").append(row);
+  });
+ }
+
+ const {data:appointments,error}=await db
+  .from("appointments")
+  .select("*")
+  .eq("status","confirmed")
+  .gte("starts_at",new Date().toISOString())
+  .order("starts_at");
+
+ $("appointmentList").replaceChildren();
+
+ if(error){
+  $("appointmentList").textContent=
+   "שגיאה בטעינת התורים.";
+  return;
+ }
+
+ if(!appointments.length){
+  $("appointmentList").textContent=
+   "אין תורים עתידיים.";
+  return;
+ }
+
+ appointments.forEach(a=>{
+  const row=node("div","","admin-row");
+  const service=services.find(s=>s.id===a.service_id);
+
+  const time=new Date(a.starts_at).toLocaleString(
+   "he-IL",{timeZone:"Asia/Jerusalem"}
+  );
+
+  row.append(
+   node("strong",a.customer_name),
+   node("div",service?.name||"טיפול"),
+   node("div",time),
+   node("div",a.customer_phone),
+   node("div",a.price+" ₪")
+  );
+
+  row.append(button("ביטול תור",async()=>{
+   if(!confirm("האם לבטל את התור?"))return;
+
+   const {error}=await db
+    .from("appointments")
+    .update({status:"cancelled"})
+    .eq("id",a.id);
+
+   if(error){
+    alert("לא ניתן לבטל את התור.");
+    return;
+   }
+
+   await refreshAdmin();
+   await loadSlots();
+
+  },"btn danger"));
+
+  $("appointmentList").append(row);
+ });
+}
+
+loadServices();
+</script>
 </body>
 </html>
