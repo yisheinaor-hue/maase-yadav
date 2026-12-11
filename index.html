@@ -21,6 +21,7 @@ OneSignalDeferred.push(async function(OneSignal) {
     },
     autoResubscribe: false
   });
+  window.clinicPush = OneSignal;
 });
 </script>
 <style>
@@ -882,6 +883,10 @@ autocomplete="current-password">
 התנתקות
 </button>
 
+<div class="notice">
+<button type="button" class="btn secondary full" id="enablePush">🔔 הפעלת התראות</button>
+<p id="pushStatus" role="status" class="muted"></p>
+</div>
 <h3>יומן פעילות</h3>
 <div class="week"><button class="btn secondary" id="aprev">❯</button><strong id="aweek"></strong><button class="btn secondary" id="anext">❮</button></div>
 <div class="days" id="adays"></div><h4 id="adate"></h4>
@@ -1510,6 +1515,24 @@ async function refreshAdmin(){
  }
 
 }
+
+$('enablePush').onclick=async()=>{
+ if(!admin)return;
+ const b=$('enablePush'), status=$('pushStatus');
+ b.disabled=true;
+ try{
+  const {data,error}=await db.rpc('is_admin');
+  if(error||data!==true)throw Error('admin');
+  if(!window.clinicPush)throw Error('sdk');
+  const os=window.clinicPush;
+  if(!os.Notifications.isPushSupported()){status.textContent='המכשיר או הדפדפן אינם תומכים בהתראות. באייפון יש לפתוח את האתר ממסך הבית.';return;}
+  await os.Notifications.requestPermission();
+  if(!os.Notifications.permission){status.textContent='לא ניתנה הרשאה להתראות. בדוק את הגדרות הדפדפן.';return;}
+  await os.User.PushSubscription.optIn();
+  status.textContent=os.User.PushSubscription.optedIn?'ההתראות הופעלו במכשיר זה. עדיין נדרש חיבור לשליחת התראות מהשרת.':'ההרשאה ניתנה. יש לבדוק את ההרשמה ב-OneSignal.';
+ }catch(e){status.textContent='לא ניתן להפעיל התראות כרגע. רענן את העמוד ונסה שוב.';}
+ finally{b.disabled=false;}
+};
 
 renderDays();
 loadServices();
