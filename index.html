@@ -9,7 +9,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+OneSignalDeferred.push(async function(OneSignal) {
+  await OneSignal.init({
+    appId: "ea3582c7-aced-496b-8b84-02a8071184b8",
+    serviceWorkerPath: "/maase-yadav/push/OneSignalSDKWorker.js",
+    serviceWorkerParam: {
+      scope: "/maase-yadav/push/"
+    },
+    autoResubscribe: false
+  });
+});
+</script>
 <style>
 :root{
  --purple:#51366e;
