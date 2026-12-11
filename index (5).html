@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="מעסה ידיו – עיסוי וטיפול הוליסטי לגברים ברותם">
+<title>מעסה ידיו | משה נא אור</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+OneSignalDeferred.push(async function(OneSignal) {
+  await OneSignal.init({
+    appId: "ea3582c7-aced-496b-8b84-02a8071184b8",
+    serviceWorkerPath: "/maase-yadav/push/OneSignalSDKWorker.js",
+    serviceWorkerParam: {
+      scope: "/maase-yadav/push/"
+    },
+    autoResubscribe: false
+  });
+  window.clinicPush = OneSignal;
+});
+</script>
+<style>
+:root{
+ --purple:#51366e;
+ --light:#eee8f3;
+ --ink:#29272d;
+ --muted:#77717b;
+ --paper:#f7f5ef;
+}
+*{box-sizing:border-box}
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:85px;
+}
+body{
+ margin:0;
+ background:var(--paper);
+ color:var(--ink);
+ font:16px/1.8 Heebo,Arial,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+header{
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:#faf9f6f5;
+ backdrop-filter:blur(16px);
+ border-bottom:1px solid #e6e1e7;
+}
+nav{
+ max-width:1250px;
+ margin:auto;
+ padding:14px 25px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+}
+.brand{
+ color:var(--purple);
+ font-size:25px;
+ font-weight:800;
+}
+.links{display:flex;gap:28px}
+.btn{
+ display:inline-block;
+ border:0;
+ border-radius:9px;
+ padding:13px 25px;
+ background:var(--purple);
+ color:white;
+ font-weight:600;
+ text-align:center;
+ transition:.2s;
+}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.4}
+.secondary{
+ background:var(--light);
+ color:var(--purple);
+}
+.danger{
+ background:#fae7e7;
+ color:#a13434;
+}
+.full{width:100%}
+.hero{
+ min-height:calc(100svh - 75px);
+ background:
+ linear-gradient(90deg,#14252d22,#14252d99),
+ url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2400&q=90')
+ center/cover no-repeat,#354c56;
+ display:flex;
+ align-items:center;
+ color:white;
+}
+.hero-content{
+ width:min(1200px,100%);
+ margin:auto;
+ padding:60px 28px;
+}
+.hero h1{
+ font-size:clamp(65px,10vw,120px);
+ line-height:1.1;
+ margin:15px 0;
+ letter-spacing:-3px;
+}
+.hero h2{
+ font-size:clamp(24px,4vw,40px);
+ font-weight:300;
+ margin:15px 0;
+}
+.hero p{
+ max-width:550px;
+ font-size:18px;
+ margin-bottom:35px;
+}
+.hero .btn{
+ background:#faf8f4;
+ color:#40314f;
+ padding:16px 30px;
+}
+.eyebrow{
+ font-size:14px;
+ font-weight:600;
+ color:#9175a4;
+ letter-spacing:1px;
+}
+.hero .eyebrow{color:#f3edf7}
+.wrap{
+ max-width:1200px;
+ margin:auto;
+ padding:85px 25px;
+}
+.heading{
+ text-align:center;
+ margin-bottom:40px;
+}
+.heading h2{
+ font-size:clamp(32px,5vw,48px);
+ color:var(--purple);
+ margin:5px 0;
+ font-weight:600;
+}
+.heading p{
+ color:var(--muted);
+ margin:0;
+}
+.treatments-section{
+ background:#eae7de;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:22px;
+}
+.card{
+ background:white;
+ border:1px solid #e7e1e9;
+ border-radius:16px;
+ padding:28px;
+ box-shadow:0 8px 25px #24132e06;
+}
+.treatment{
+ display:flex;
+ flex-direction:column;
+ position:relative;
+ overflow:hidden;
+ padding:32px;
+ min-height:300px;
+ border:1px solid #ffffff70;
+ transition:.25s;
+}
+.treatment:hover{
+ transform:translateY(-5px);
+ box-shadow:0 18px 35px #24132e15;
+}
+.treatment::after{
+ content:"";
+ position:absolute;
+ width:220px;
+ height:220px;
+ border:1px solid #ffffff70;
+ border-radius:50%;
+ left:-90px;
+ top:-100px;
+ pointer-events:none;
+}
+.treatment.c0{background:#dce3d3}
+.treatment.c1{background:#e3d8eb}
+.treatment.c2{background:#eee0cb}
+.treatment.c3{background:#d1e3df}
+.treatment-icon{
+ width:62px;
+ height:62px;
+ border-radius:18px;
+ background:#ffffff70;
+ color:var(--purple);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin-bottom:18px;
+}
+.treatment-icon svg{
+ width:32px;
+ height:32px;
+ stroke-width:1.5;
+}
+.treatment h3{
+ font-size:25px;
+ line-height:1.4;
+ margin:5px 0;
+ color:#352b3e;
+}
+.treatment p{
+ color:#56505b;
+ flex:1;
+}
+.details{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-top:1px solid #51366e25;
+ padding:15px 0;
+ margin-top:10px;
+}
+.price{
+ font-size:30px;
+ color:var(--purple);
+ font-weight:700;
+}
+.duration{
+ display:flex;
+ align-items:center;
+ gap:7px;
+}
+.duration svg{
+ width:17px;
+ height:17px;
+}
+.about{
+ min-height:100svh;
+ display:flex;
+ align-items:center;
+ background:
+ linear-gradient(90deg,#172c3022,#172c30bb),
+ url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=90')
+ center/cover no-repeat,#435d57;
+ color:white;
+}
+.about .wrap{width:100%}
+.about-content{max-width:600px}
+.about h2{
+ font-size:clamp(38px,6vw,65px);
+ margin:12px 0;
+}
+.about p{font-size:18px}
+.about .eyebrow{color:#e4d7ee}
+.values{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:25px;
+ text-align:center;
+}
+.value{padding:20px 10px}
+.value svg{
+ width:34px;
+ height:34px;
+ color:var(--purple);
+ stroke-width:1.5;
+}
+.value h3{
+ color:var(--purple);
+ margin:12px 0;
+}
+.value p{color:var(--muted)}
+.nature{
+ min-height:85svh;
+ background:
+ linear-gradient(#18262e33,#18262e66),
+ url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2400&q=90')
+ center/cover no-repeat,#617269;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:30px;
+ color:white;
+}
+.nature h2{
+ font-size:clamp(35px,6vw,65px);
+ font-weight:400;
+}
+.booking-section{
+ background:#eae4ef;
+}
+.booking{
+ max-width:820px;
+ margin:auto;
+ padding:35px;
+}
+.progress{
+ display:flex;
+ align-items:flex-start;
+ margin-bottom:30px;
+}
+.progress-item{
+ flex:1;
+ text-align:center;
+ position:relative;
+ color:#99919f;
+ font-size:14px;
+}
+.progress-item:not(:last-child)::after{
+ content:"";
+ height:2px;
+ width:calc(100% - 44px);
+ background:#e4dce9;
+ position:absolute;
+ top:20px;
+ right:calc(50% + 22px);
+}
+.step-number{
+ position:relative;
+ z-index:1;
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#eeeaf1;
+ margin:0 auto 8px;
+ font-weight:700;
+}
+.progress-item.active{
+ color:var(--purple);
+ font-weight:700;
+}
+.progress-item.active .step-number{
+ background:var(--purple);
+ color:white;
+}
+.step-panel h3{
+ font-size:24px;
+ margin:15px 0 20px;
+}
+.choice{
+ width:100%;
+ text-align:right;
+ display:flex;
+ align-items:center;
+ gap:14px;
+ border:1px solid #e3dce8;
+ background:white;
+ color:var(--ink);
+ border-radius:12px;
+ padding:17px;
+ margin:10px 0;
+}
+.choice.selected{
+ background:#f0eaf6;
+ border:2px solid var(--purple);
+}
+.choice-text{flex:1}
+.choice-text strong{display:block}
+.choice-text small{color:var(--muted)}
+.choice-price{
+ color:var(--purple);
+ font-weight:700;
+ white-space:nowrap;
+}
+.radio-dot{
+ width:21px;
+ height:21px;
+ border:2px solid #c7b9d3;
+ border-radius:50%;
+ flex-shrink:0;
+}
+.choice.selected .radio-dot{
+ background:var(--purple);
+ box-shadow:inset 0 0 0 4px #f0eaf6;
+ border-color:var(--purple);
+}
+.actions{
+ display:flex;
+ gap:12px;
+ margin-top:25px;
+}
+.actions .btn{flex:1}
+.days,.slots{
+ display:grid;
+ grid-template-columns:repeat(7,minmax(0,1fr));
+ gap:8px;
+ margin:15px 0;
+}
+.slots{
+ grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.day,.slot{
+ border:1px solid #ded5e5;
+ background:white;
+ color:var(--purple);
+ border-radius:9px;
+ padding:14px 3px;
+ font-weight:600;
+}
+.day{min-height:78px}
+.day small,.slot small{
+ display:block;
+ font-size:12px;
+ font-weight:400;
+}
+.slot small{color:#28754b}
+.day:disabled{opacity:.35}
+.slot:disabled{
+ background:#efedef;
+ color:#888;
+}
+.slot:disabled small{color:#888}
+.day.selected,.slot.selected{
+ background:var(--purple);
+ color:white;
+ border-color:var(--purple);
+}
+.slot.selected small{color:white}
+.week{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+}
+label{
+ display:block;
+ margin:20px 0 8px;
+ font-weight:600;
+}
+input,select{
+ width:100%;
+ padding:13px;
+ background:#fcfbfd;
+ border:1px solid #ded5e5;
+ border-radius:8px;
+ color:var(--ink);
+}
+.notice{
+ padding:16px;
+ background:#f0ebf5;
+ border-radius:10px;
+ margin:18px 0;
+}
+.summary{
+ background:#f2eef6;
+ border-radius:12px;
+ padding:22px;
+ margin:20px 0;
+}
+.summary h4{
+ color:var(--purple);
+ font-size:20px;
+ margin:0 0 10px;
+}
+.summary-line{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ border-bottom:1px solid #ded5e5;
+ padding:8px 0;
+}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+.contact{text-align:center}
+.contact h2{
+ font-size:40px;
+ color:var(--purple);
+}
+.contact .btn{margin:5px}
+footer{
+ background:#30263a;
+ color:white;
+ padding:40px 20px;
+ text-align:center;
+}
+.adminlink{
+ border:0;
+ background:none;
+ color:#cbbbd9;
+ font-size:12px;
+}
+dialog{
+ width:min(94%,850px);
+ max-height:90vh;
+ border:0;
+ border-radius:15px;
+ padding:25px;
+ overflow:auto;
+}
+dialog::backdrop{
+ background:#20172dbb;
+}
+.row{
+ border:1px solid #e6dfea;
+ border-radius:9px;
+ padding:15px;
+ margin:10px 0;
+ overflow-wrap:anywhere;
+}
+.row .btn{margin-top:10px}
+@media(max-width:650px){
+ nav{padding:12px 16px}
+ .links{display:none}
+ .brand{font-size:22px}
+ nav .btn{padding:9px 15px}
+ .hero-content{padding:40px 22px}
+ .hero h1{letter-spacing:-2px}
+ .hero p{font-size:16px}
+ .wrap{padding:55px 16px}
+ .grid{grid-template-columns:1fr}
+ .values{grid-template-columns:1fr 1fr}
+ .card{padding:18px}
+ .treatment{padding:25px}
+ .booking{padding:18px}
+ .days{gap:4px}
+ .day{
+ font-size:11px;
+ min-height:65px;
+ padding:8px 1px;
+ }
+ .day small{font-size:11px}
+ .slots{
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+ .week .btn{padding:8px 12px}
+ .about p{font-size:16px}
+ .choice{padding:12px;gap:10px}
+ .choice-text strong{font-size:14px}
+ .progress-item{font-size:12px}
+}
+.day.available,.slot.available{background:#dceedd;color:#28633b;border-color:#a9cdb2}.day.unavailable,.slot.unavailable{background:#eeecee;color:#777}.day.selected{background:#51366e;color:white}.day:disabled.unavailable{opacity:.65}#ahours{grid-template-columns:repeat(4,minmax(0,1fr))}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<a class="brand" href="#">מעסה ידיו</a>
+
+<div class="links">
+<a href="#treatments">הטיפולים</a>
+<a href="#about">אודות</a>
+<a href="#contact">יצירת קשר</a>
+</div>
+
+<a class="btn" href="#booking">קביעת תור</a>
+</nav>
+</header>
+
+<main>
+
+<section class="hero">
+<div class="hero-content">
+
+<span class="eyebrow">
+קליניקה ברותם · עיסוי וטיפול הוליסטי לגברים
+</span>
+
+<h1>מעסה ידיו</h1>
+<h2>מקשיב לגוף, נוגע בנשמה</h2>
+
+<p>
+מרחב של שקט, הקשבה ומגע מקצועי.
+טיפול אישי המותאם לצרכים שלך.
+</p>
+
+<a class="btn" href="#booking">
+לבחירת טיפול וקביעת תור
+</a>
+
+</div>
+</section>
+
+<section class="treatments-section" id="treatments">
+
+<div class="wrap">
+
+<div class="heading">
+<span class="eyebrow">הטיפולים בקליניקה</span>
+<h2>הטיפול שמתאים לך</h2>
+<p>מגוון טיפולים בגישה אישית והוליסטית</p>
+</div>
+
+<div class="grid" id="services"></div>
+<p id="serviceMessage"></p>
+
+</div>
+</section>
+
+<section class="about" id="about">
+
+<div class="wrap">
+<div class="about-content">
+
+<span class="eyebrow">נעים להכיר</span>
+<h2>משה נא אור</h2>
+
+<p>
+תושב רותם, נשוי ואב לשישה, מעסה מוסמך ומטפל בעל ניסיון של למעלה מעשור
+בעיסוי ובטיפול הוליסטי.
+</p>
+
+<p>
+הגישה שלי משלבת הקשבה לגוף ולנפש, מגע מקצועי
+והתאמת הטיפול לצרכים האישיים
+של כל מטופל.
+</p>
+
+<p>
+הטיפולים מתקיימים בקליניקה
+ברותם, בסביבה רגועה ונעימה.
+</p>
+
+<a class="btn" href="#booking">
+לקביעת תור
+</a>
+
+</div>
+</div>
+</section>
+
+<section class="wrap">
+
+<div class="heading">
+<h2>הגישה שלי לטיפול</h2>
+</div>
+
+<div class="values">
+
+<div class="value">
+<i data-lucide="award"></i>
+<h3>מקצועיות</h3>
+<p>למעלה מעשור של ניסיון טיפולי.</p>
+</div>
+
+<div class="value">
+<i data-lucide="ear"></i>
+<h3>הקשבה</h3>
+<p>הבנת הצרכים האישיים של המטופל.</p>
+</div>
+
+<div class="value">
+<i data-lucide="heart-handshake"></i>
+<h3>התאמה אישית</h3>
+<p>בחירת הטיפול בהתאם לצורך.</p>
+</div>
+
+<div class="value">
+<i data-lucide="leaf"></i>
+<h3>גוף ונפש</h3>
+<p>גישה הוליסטית לאדם כמכלול.</p>
+</div>
+
+</div>
+</section>
+
+<section class="nature">
+<h2>מקשיב לגוף, נוגע בנשמה</h2>
+</section>
+
+<section class="booking-section" id="booking">
+
+<div class="wrap">
+
+<div class="heading">
+<span class="eyebrow">יומן הקליניקה</span>
+<h2>קביעת תור</h2>
+<p>שלושה שלבים פשוטים לבחירת הטיפול שלך</p>
+</div>
+
+<div class="card booking">
+
+<div class="progress">
+
+<div class="progress-item active" id="progress1">
+<div class="step-number">1</div>
+בחירת טיפול
+</div>
+
+<div class="progress-item" id="progress2">
+<div class="step-number">2</div>
+יום ושעה
+</div>
+
+<div class="progress-item" id="progress3">
+<div class="step-number">3</div>
+פרטי הזמנה
+</div>
+
+</div>
+
+<div class="step-panel" id="step1">
+
+<h3>איזה טיפול תרצה?</h3>
+
+<div id="serviceChoices"></div>
+
+<button class="btn full"
+id="continue1" disabled>
+המשך לבחירת מועד
+</button>
+
+</div>
+
+<div class="step-panel hidden" id="step2">
+
+<div class="notice" id="chosenService"></div>
+<p class="muted">התשלום מתבצע לאחר הטיפול.</p>
+
+<h3>בחירת יום ושעה</h3>
+
+<div class="week">
+
+<button class="btn secondary"
+id="prev" aria-label="שבוע קודם">
+❯
+</button>
+
+<strong id="weekLabel"></strong>
+
+<button class="btn secondary"
+id="next" aria-label="שבוע הבא">
+❮
+</button>
+
+</div>
+
+<div class="days" id="days"></div>
+
+<label id="slotTitle">בחירת שעה</label>
+
+<div class="slots" id="slots"></div>
+
+<p id="slotMessage" class="muted"></p>
+
+<div class="actions">
+
+<button class="btn secondary" id="back1">
+חזרה
+</button>
+
+<button class="btn" id="continue2" disabled>
+המשך
+</button>
+
+</div>
+</div>
+
+<div class="step-panel hidden" id="step3">
+
+<h3>סיכום ההזמנה</h3>
+
+<div class="summary" id="bookingSummary"></div>
+<p class="muted">התשלום מתבצע לאחר הטיפול.</p>
+
+<div class="notice">יש להזין שם מלא ומספר טלפון כדי לתאם את הטיפול.</div>
+
+<label for="customerName">שם מלא</label>
+
+<input id="customerName"
+placeholder="שם מלא"
+disabled>
+
+<label for="customerPhone">מספר טלפון</label>
+
+<input id="customerPhone"
+type="tel"
+placeholder="050-0000000"
+disabled>
+
+<div class="actions">
+
+<button class="btn secondary" id="back2">
+חזרה
+</button>
+
+<button class="btn" disabled>
+אישור הזמנה
+</button>
+
+</div>
+
+<a class="btn secondary full"
+style="margin-top:12px"
+href="tel:0528656768">
+לתיאום טיפול בטלפון
+</a>
+
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="wrap contact" id="contact">
+
+<h2>יצירת קשר</h2>
+<p>מעסה ידיו · קליניקה ברותם</p>
+
+<a class="btn" href="tel:0528656768">
+052-8656768
+</a>
+
+<a class="btn secondary"
+href="https://wa.me/972528656768">
+וואטסאפ
+</a>
+
+<p>
+<a href="mailto:mother.mazkirut@gmail.com">
+mother.mazkirut@gmail.com
+</a>
+</p>
+
+</section>
+</main>
+
+<footer>
+
+<strong>מעסה ידיו | משה נא אור</strong>
+
+<p>מקשיב לגוף, נוגע בנשמה</p>
+
+<button class="adminlink" id="openAdmin">
+כניסת מנהל
+</button>
+
+</footer>
+
+<dialog id="adminDialog">
+
+<div class="week">
+<h2>ניהול הקליניקה</h2>
+<button class="btn secondary" id="closeAdmin">
+סגור
+</button>
+</div>
+
+<div id="loginPanel">
+
+<label for="email">כתובת מייל</label>
+
+<input id="email"
+type="email"
+autocomplete="username">
+
+<label for="password">סיסמה</label>
+
+<input id="password"
+type="password"
+autocomplete="current-password">
+
+<p id="loginMessage"></p>
+
+<button class="btn" id="login">
+התחברות
+</button>
+
+</div>
+
+<div id="adminPanel" class="hidden">
+
+<button class="btn secondary" id="logout">
+התנתקות
+</button>
+
+<div class="notice">
+<button type="button" class="btn secondary full" id="enablePush">🔔 הפעלת התראות</button>
+<p id="pushStatus" role="status" class="muted"></p>
+</div>
+<h3>יומן פעילות</h3>
+<div class="week"><button class="btn secondary" id="aprev">❯</button><strong id="aweek"></strong><button class="btn secondary" id="anext">❮</button></div>
+<div class="days" id="adays"></div><h4 id="adate"></h4>
+<p class="muted">כל משבצת מייצגת חצי שעה. ירוק = פתוח, אפור = סגור.</p>
+<div class="actions"><button class="btn secondary" id="allHours">פתח 08:00–20:00</button><button class="btn secondary" id="clearHours">סגור יום</button></div>
+<label>העתקת שעות מיום אחר</label><input type="date" id="copyDate"><button class="btn secondary" id="copyHours">העתק שעות</button>
+<div class="slots" id="ahours"></div><p id="adminMessage" role="status"></p><button class="btn full" id="saveHours" disabled>שמירת שעות</button>
+<h3>תורים עתידיים</h3>
+
+<div id="appointmentList"></div>
+
+</div>
+</dialog>
+
+<script>
+
+const db=window.supabase.createClient(
+ 'https://ictrmztrvbdnvgztgpzr.supabase.co',
+ 'sb_publishable_vKwyWm81GKt9LoeHtAtzJQ_hg-sbZpZ'
+);
+
+const $=id=>document.getElementById(id);
+
+let services=[];
+let selectedService=null;
+let selectedTime='';
+let date='';
+let req=0;
+let admin=false;
+let currentStep=1;
+
+const descriptions=[
+ 'עיסוי הוליסטי לכל הגוף באמצעות שמן, לשחרור עומס ומתח והקלה על כאבים.',
+ 'עיסוי ממוקד באזור הגב, הצוואר והכתפיים.',
+ 'עיסוי ממוקד בכפות הרגליים להקלה על עומסים ושחרור המתח הנצבר בכפות הרגליים.',
+ 'טיפול המתחיל בשיחה ובהבנת מנגנון הכאב ומשלב לפי הצורך מגע, דיקור מערבי ואלקטרואקופונקטורה.'
+];
+
+const icons=[
+ 'leaf',
+ 'waves',
+ 'footprints',
+ 'flower-2'
+];
+
+function refreshIcons(){
+ if(window.lucide){
+ window.lucide.createIcons();
+ }
+}
+
+function el(tag,t='',c=''){
+ const x=document.createElement(tag);
+ x.textContent=t;
+ x.className=c;
+ return x;
+}
+
+function icon(name){
+ const x=document.createElement('i');
+ x.setAttribute('data-lucide',name);
+ return x;
+}
+
+function btn(t,f,c='btn'){
+ const x=el('button',t,c);
+ x.type='button';
+ x.onclick=f;
+ return x;
+}
+
+function today(){
+ return new Intl.DateTimeFormat(
+ 'sv-SE',{timeZone:'Asia/Jerusalem'}
+ ).format(new Date());
+}
+
+function day(n){
+ const d=new Date(today()+'T12:00:00Z');
+ d.setUTCDate(d.getUTCDate()+n);
+ return d.toISOString().slice(0,10);
+}
+
+function fmt(d,opts){
+ return new Date(d+'T12:00:00Z')
+ .toLocaleDateString('he-IL',{
+ timeZone:'Asia/Jerusalem',...opts
+ });
+}
+
+const firstWeekOffset=
+ -new Date(today()+'T12:00:00Z').getUTCDay();
+
+let offset=firstWeekOffset;
+
+date='';
+
+function showStep(n){
+
+ if(n>1&&!selectedService)return;
+ if(n===3&&!selectedTime)return;
+
+ currentStep=n;
+
+ for(let i=1;i<=3;i++){
+
+ $('step'+i).classList.toggle(
+ 'hidden',i!==n
+ );
+
+ $('progress'+i).classList.toggle(
+ 'active',i<=n
+ );
+
+ }
+
+ if(n===2){
+
+ $('chosenService').textContent=
+ selectedService.name+' · '+
+ selectedService.duration+' דקות · '+
+ selectedService.price+' ₪';
+
+ renderDays();
+ loadSlots();
+
+ }
+
+ if(n===3)renderSummary();
+
+}
+
+function chooseService(s){
+
+ selectedService=s;
+ date=''; offset=firstWeekOffset;
+ selectedTime='';
+
+ $('continue1').disabled=false;
+
+ renderChoices();
+
+}
+
+function renderChoices(){
+
+ $('serviceChoices').replaceChildren();
+
+ for(const s of services){
+
+ const selected=
+ selectedService&&
+ Number(selectedService.id)===Number(s.id);
+
+ const b=btn('',()=>{
+ chooseService(s);
+ },'choice'+(selected?' selected':''));
+
+ const text=el('div','','choice-text');
+
+ text.append(
+ el('strong',s.name),
+ el('small',s.duration+' דקות')
+ );
+
+ b.append(
+ el('span','','radio-dot'),
+ text,
+ el('span',s.price+' ₪','choice-price')
+ );
+
+ $('serviceChoices').append(b);
+
+ }
+
+}
+
+$('continue1').onclick=()=>showStep(2);
+$('continue2').onclick=()=>showStep(3);
+$('back1').onclick=()=>showStep(1);
+$('back2').onclick=()=>showStep(2);
+
+function renderSummary(){
+
+ const box=$('bookingSummary');
+
+ box.replaceChildren();
+
+ box.append(el('h4',selectedService.name));
+
+ const items=[
+ ['תאריך',fmt(date,{
+ weekday:'long',
+ day:'numeric',
+ month:'long'
+ })],
+ ['שעה',selectedTime],
+ ['משך הטיפול',selectedService.duration+' דקות'],
+ ['מחיר',selectedService.price+' ₪']
+ ];
+
+ for(const [k,v] of items){
+
+ const r=el('div','','summary-line');
+
+ r.append(
+ el('span',k),
+ el('strong',v)
+ );
+
+ box.append(r);
+
+ }
+
+}
+
+let weekReq=0;
+async function renderDays(){
+ const r=++weekReq; $('days').replaceChildren();
+ $('weekLabel').textContent=fmt(day(offset),{day:'numeric',month:'short'})+' – '+fmt(day(offset+6),{day:'numeric',month:'short'});
+ $('prev').disabled=offset<=firstWeekOffset; $('next').disabled=offset+7>90;
+ $('slotTitle').textContent=date?'שעות ל'+fmt(date,{weekday:'long',day:'numeric',month:'numeric'}):'בחירת שעה';
+ for(let i=0;i<7;i++){
+ const d=day(offset+i), b=btn(['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'][i],()=>{date=d;selectedTime='';renderDays();loadSlots();},'day');
+ b.append(el('small',fmt(d,{day:'numeric',month:'numeric'}))); const status=el('small','');b.append(status);$('days').append(b);b.disabled=true;
+ if(d<today()||d>day(90)||!selectedService){b.classList.add('unavailable');continue;}
+ status.textContent='בודק';
+ db.rpc('get_slots',{p_date:d,p_service_id:Number(selectedService.id)}).then(({data,error})=>{if(r!==weekReq)return;const ok=!error&&data.some(x=>x.available===true);b.disabled=!ok;b.className='day '+(ok?'available':'unavailable')+(ok&&date===d?' selected':'');status.textContent=error?'שגיאה':ok?'פנוי':'אין תורים';});
+ }
+}
+$('prev').onclick=()=>{if(offset<=firstWeekOffset)return;offset-=7;date='';selectedTime='';renderDays();loadSlots();};
+$('next').onclick=()=>{if(offset+7>90)return;offset+=7;date='';selectedTime='';renderDays();loadSlots();};
+
+async function loadServices(){
+
+ const {data,error}=await db
+ .from('services')
+ .select('id,name,duration,price')
+ .eq('active',true)
+ .order('id');
+
+ if(error){
+
+ $('serviceMessage').textContent=
+ 'לא ניתן לטעון טיפולים כרגע';
+
+ return;
+
+ }
+
+ services=data.map(s=>({...s,name:s.name.replace(/עיסוי שוודי הוליסטי קלאסי/g,"עיסוי שוודי הוליסטי").replace(/טיפול משולב בכאב/g,"טיפול משולב לכאב ובעיות אורתופדיות")}));
+
+ $('services').replaceChildren();
+
+ for(const [i,s] of services.entries()){
+
+ const c=el(
+ 'article','','card treatment c'+(i%4)
+ );
+
+ const symbol=el(
+ 'div','','treatment-icon'
+ );
+
+ symbol.append(icon(
+ icons[Number(s.id)-1]||'leaf'
+ ));
+
+ const details=el('div','','details');
+
+ const duration=el('div','','duration');
+
+ duration.append(
+ icon('clock'),
+ el('span',s.duration+' דקות')
+ );
+
+ details.append(
+ duration,
+ el('span',s.price+' ₪','price')
+ );
+
+ c.append(
+
+ symbol,
+
+ el('h3',s.name),
+
+ el('p',
+ descriptions[Number(s.id)-1]||
+ 'טיפול בהתאמה אישית'),
+
+ details,
+
+ btn('בחירת טיפול',()=>{
+
+ chooseService(s);
+ showStep(2);
+
+ $('booking').scrollIntoView({
+ behavior:'smooth'
+ });
+
+ })
+
+ );
+
+ $('services').append(c);
+
+ }
+
+ renderChoices();
+ refreshIcons();
+
+}
+
+async function loadSlots(){
+
+ const r=++req;
+
+ $('slots').replaceChildren();
+ $('continue2').disabled=true;
+
+ if(!date){ $('slotMessage').textContent='בחר יום כדי לראות שעות'; return; }
+ if(!selectedService){
+
+ $('slotMessage').textContent=
+ 'בחר טיפול כדי לראות שעות';
+
+ return;
+
+ }
+
+ $('slotMessage').textContent=
+ 'טוען שעות...';
+
+ const {data,error}=await db.rpc(
+ 'get_slots',{
+ p_date:date,
+ p_service_id:Number(selectedService.id)
+ });
+
+ if(r!==req)return;
+
+ if(error){
+
+ $('slotMessage').textContent=
+ 'שגיאה בטעינת השעות';
+
+ selectedTime='';
+
+ return;
+
+ }
+
+ if(!data.length){
+
+ $('slotMessage').textContent=
+ 'אין שעות פעילות ביום זה';
+
+ selectedTime='';
+
+ return;
+
+ }
+
+ const m=new Map();
+
+ for(const s of data){
+
+ m.set(
+ s.slot_time,
+ Boolean(m.get(s.slot_time)||s.available)
+ );
+
+ }
+
+ if(!m.get(selectedTime)){
+ selectedTime='';
+ }
+
+ $('slotMessage').textContent=
+ [...m.values()].some(Boolean)?
+ 'בחר שעה פנויה':
+ 'אין שעות פנויות ביום זה';
+
+ for(const [t,a] of m){
+
+ const b=btn(t,()=>{
+
+ selectedTime=t;
+
+ document.querySelectorAll('.slot')
+ .forEach(x=>
+ x.classList.remove('selected')
+ );
+
+ b.classList.add('selected');
+
+ $('continue2').disabled=false;
+
+ },'slot'+(
+ selectedTime===t&&a?' selected':''
+ ));
+
+ b.disabled=!a;
+
+ b.append(el(
+ 'small',a?'פנוי':'תפוס'
+ ));
+
+ $('slots').append(b);
+
+ }
+
+ $('continue2').disabled=!selectedTime;
+
+}
+
+$('openAdmin').onclick=()=>{
+
+ $('adminDialog').showModal();
+ checkAdmin();
+
+};
+
+$('closeAdmin').onclick=()=>{
+
+ $('adminDialog').close();
+
+};
+
+async function checkAdmin(){
+
+ const {data:{session}}=
+ await db.auth.getSession();
+
+ admin=false;
+
+ if(session){
+
+ const {data,error}=
+ await db.rpc('is_admin');
+
+ admin=!error&&data===true;
+
+ if(!admin){
+
+ await db.auth.signOut();
+
+ $('loginMessage').textContent=
+ error?
+ 'שגיאה בבדיקת הרשאות':
+ 'לחשבון זה אין הרשאות ניהול';
+
+ }
+
+ }
+
+ $('loginPanel').classList.toggle(
+ 'hidden',admin
+ );
+
+ $('adminPanel').classList.toggle(
+ 'hidden',!admin
+ );
+
+ if(admin){
+
+ $('loginMessage').textContent='';
+ await refreshAdmin();
+
+ }
+
+}
+
+$('login').onclick=async()=>{
+
+ $('login').disabled=true;
+ $('loginMessage').textContent='מתחבר...';
+
+ try{
+
+ const {error}=
+ await db.auth.signInWithPassword({
+
+ email:$('email').value.trim(),
+ password:$('password').value
+
+ });
+
+ $('password').value='';
+
+ $('loginMessage').textContent=
+ error?
+ 'המייל או הסיסמה אינם תקינים':
+ '';
+
+ if(!error)await checkAdmin();
+
+ }finally{
+
+ $('login').disabled=false;
+
+ }
+
+};
+
+$('password').onkeydown=e=>{
+
+ if(e.key==='Enter'){
+ $('login').click();
+ }
+
+};
+
+$('logout').onclick=async()=>{
+
+ await db.auth.signOut();
+
+ admin=false;
+
+ $('appointmentList').replaceChildren();
+ $('ahours').replaceChildren();
+
+ checkAdmin();
+
+};
+
+let ao=firstWeekOffset, ad=today(), chosen=new Set(), busy=false, dirty=false, loaded=false;
+const mins=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5));
+const clock=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function drawAdmin(){
+ $('aweek').textContent=fmt(day(ao),{day:'numeric',month:'short'})+' – '+fmt(day(ao+6),{day:'numeric',month:'short'});
+ $('adays').replaceChildren(); $('aprev').disabled=busy||ao<=firstWeekOffset; $('anext').disabled=busy||ao+7>90;
+ for(let i=0;i<7;i++){const d=day(ao+i);const b=btn(['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'][i],()=>{if(dirty&&!confirm('לעבור יום בלי לשמור?'))return;ad=d;readHours();},'day'+(d===ad?' selected':''));b.append(el('small',fmt(d,{day:'numeric',month:'numeric'})));b.disabled=busy||d<today()||d>day(90);$('adays').append(b);}
+ $('adate').textContent=fmt(ad,{weekday:'long',day:'numeric',month:'long'});$('ahours').replaceChildren();
+ for(let m=0;m<1410;m+=30){const b=btn(clock(m),()=>{chosen.has(m)?chosen.delete(m):chosen.add(m);dirty=true;drawAdmin();},'slot '+(chosen.has(m)?'available':'unavailable'));b.append(el('small',chosen.has(m)?'פתוח':'סגור'));b.disabled=busy||!loaded;$('ahours').append(b);}
+ $('saveHours').disabled=busy||!loaded||!dirty;for(const id of ['allHours','clearHours','copyHours','logout'])$(id).disabled=busy||(id!=='logout'&&!loaded);
+}
+async function fetchHours(d){const {data,error}=await db.from('availability').select('start_time,end_time').eq('work_date',d);if(error)throw error;const set=new Set();for(const x of data){const a=mins(x.start_time),b=mins(x.end_time);if(a%30||b%30||b>1410)throw Error('unsupported hours');for(let m=a;m<b;m+=30)set.add(m);}return set;}
+async function readHours(){busy=true;loaded=false;dirty=false;chosen=new Set();drawAdmin();$('adminMessage').textContent='טוען שעות...';try{chosen=await fetchHours(ad);loaded=true;$('adminMessage').textContent='';}catch(e){$('adminMessage').textContent='לא ניתן לטעון שעות. אין לבצע שמירה.';}finally{busy=false;drawAdmin();}}
+function moveAdmin(n){if(dirty&&!confirm('לעבור שבוע בלי לשמור?'))return;ao+=n;ad=day(Math.max(0,ao));readHours();}
+$('aprev').onclick=()=>moveAdmin(-7);$('anext').onclick=()=>moveAdmin(7);
+$('allHours').onclick=()=>{for(let m=480;m<1200;m+=30)chosen.add(m);dirty=true;drawAdmin();};
+$('clearHours').onclick=()=>{chosen.clear();dirty=true;drawAdmin();};
+$('copyHours').onclick=async()=>{const d=$('copyDate').value;if(!d)return;busy=true;drawAdmin();try{chosen=await fetchHours(d);dirty=true;}catch(e){$('adminMessage').textContent='לא ניתן להעתיק שעות';}finally{busy=false;drawAdmin();}};
+$('saveHours').onclick=async()=>{if(!admin||busy||!loaded)return;busy=true;drawAdmin();try{const {error}=await db.rpc('save_day_hours',{p_date:ad,p_minutes:[...chosen].sort((a,b)=>a-b)});if(error)throw error;dirty=false;$('adminMessage').textContent='השעות נשמרו';if(currentStep===2){renderDays();loadSlots();}}catch(e){$('adminMessage').textContent='השמירה נכשלה. בדוק שהעדכון ב-Supabase הותקן ושאין תור קיים בשעות שסגרת.';}finally{busy=false;drawAdmin();}};
+async function refreshAdmin(){
+ if(!admin)return;
+ if(!dirty&&!busy)await readHours();
+ const a=await db
+ .from('appointments')
+ .select('*')
+ .eq('status','confirmed')
+ .gte('starts_at',new Date().toISOString())
+ .order('starts_at');
+
+ if(!admin)return;
+
+ $('appointmentList').replaceChildren();
+
+ if(a.error||!a.data.length){
+
+ $('appointmentList').textContent=
+ a.error?
+ 'שגיאה בטעינת התורים':
+ 'אין תורים עתידיים';
+
+ }else{
+
+ for(const x of a.data){
+
+ const r=el('div','','row');
+
+ r.append(
+
+ el('strong',x.customer_name),
+
+ el('div',
+ services.find(s=>
+ Number(s.id)===Number(x.service_id)
+ )?.name||'טיפול'
+ ),
+
+ el('div',
+ new Date(x.starts_at).toLocaleString(
+ 'he-IL',{
+ timeZone:'Asia/Jerusalem'
+ }
+ )),
+
+ el('div',x.customer_phone),
+
+ el('div',x.price+' ₪'),
+
+ btn('ביטול תור',async()=>{
+
+ if(!confirm('לבטל את התור?'))return;
+
+ const {error}=await db
+ .from('appointments')
+ .update({status:'cancelled'})
+ .eq('id',x.id);
+
+ if(error){
+
+ alert('שגיאה בביטול התור');
+
+ }else{
+
+ refreshAdmin();
+
+ if(currentStep===2)loadSlots();
+
+ }
+
+ },'btn danger')
+
+ );
+
+ $('appointmentList').append(r);
+
+ }
+
+ }
+
+}
+
+$('enablePush').onclick=async()=>{
+ if(!admin)return;
+ const b=$('enablePush'), status=$('pushStatus');
+ b.disabled=true;
+ try{
+  const {data,error}=await db.rpc('is_admin');
+  if(error||data!==true)throw Error('admin');
+  if(!window.clinicPush)throw Error('sdk');
+  const os=window.clinicPush;
+  if(!os.Notifications.isPushSupported()){status.textContent='המכשיר או הדפדפן אינם תומכים בהתראות. באייפון יש לפתוח את האתר ממסך הבית.';return;}
+  await os.Notifications.requestPermission();
+  if(!os.Notifications.permission){status.textContent='לא ניתנה הרשאה להתראות. בדוק את הגדרות הדפדפן.';return;}
+  await os.User.PushSubscription.optIn();
+  status.textContent=os.User.PushSubscription.optedIn?'ההתראות הופעלו במכשיר זה.':'ההרשאה ניתנה. יש לבדוק את ההרשמה ב-OneSignal.';
+ }catch(e){status.textContent='לא ניתן להפעיל התראות כרגע. רענן את העמוד ונסה שוב.';}
+ finally{b.disabled=false;}
+};
+
+renderDays();
+loadServices();
+refreshIcons();
+
+</script>
+<script>
+let bookingToken='', bookingWidget=null, bookingBusy=false, bookingDone=false;
+const nameInput=$('customerName'), phoneInput=$('customerPhone');
+const confirmButton=$('step3').querySelector('.actions .btn:not(.secondary)');
+nameInput.disabled=false; nameInput.maxLength=80; nameInput.autocomplete='name';
+phoneInput.disabled=false; phoneInput.maxLength=20; phoneInput.autocomplete='tel';
+
+const securityBox=el('div'), message=el('p');
+securityBox.style.marginTop='20px'; message.setAttribute('role','status');
+confirmButton.parentElement.before(securityBox,message);
+function updateBookingButton(){confirmButton.disabled=bookingBusy||!bookingToken||nameInput.value.trim().length<2||!/^[0-9+ -]{9,20}$/.test(phoneInput.value.trim());}
+nameInput.addEventListener('input',updateBookingButton);phoneInput.addEventListener('input',updateBookingButton);
+function resetBookingSecurity(){bookingToken='';updateBookingButton();if(bookingWidget!==null&&window.turnstile)window.turnstile.reset(bookingWidget);}
+function startBookingSecurity(){if(!window.turnstile||currentStep!==3)return;if(bookingWidget!==null){resetBookingSecurity();return;}bookingWidget=window.turnstile.render(securityBox,{sitekey:'0x4AAAAAAGp5OcGaGpdaVBOe',action:'book_appointment',size:'flexible',callback(token){bookingToken=token;updateBookingButton();},'expired-callback'(){bookingToken='';updateBookingButton();},'error-callback'(){bookingToken='';updateBookingButton();message.textContent='אימות האבטחה נכשל. נסה לרענן את העמוד.';}});}
+const securityScript=document.createElement('script');securityScript.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';securityScript.async=true;securityScript.onload=()=>window.turnstile.ready(startBookingSecurity);securityScript.onerror=()=>{message.textContent='לא ניתן לטעון את אימות האבטחה.';};document.head.appendChild(securityScript);
+const previousShowStep=showStep;showStep=function(n){if(bookingBusy)return;if(bookingDone){location.reload();return;}previousShowStep(n);if(currentStep===3){message.textContent='';startBookingSecurity();}};
+const previousChooseService=chooseService;chooseService=function(s){if(!bookingBusy)previousChooseService(s);};
+confirmButton.onclick=async function(){if(bookingBusy||!selectedService||!date||!selectedTime||!bookingToken)return;const name=nameInput.value.trim(),phone=phoneInput.value.trim();if(name.length<2||name.length>80||!/^[0-9+ -]{9,20}$/.test(phone))return;
+bookingBusy=true;updateBookingButton();$('back2').disabled=true;nameInput.disabled=true;phoneInput.disabled=true;confirmButton.textContent='קובע תור...';message.textContent='';
+try{const {data,error}=await db.functions.invoke('book-appointment',{body:{service_id:Number(selectedService.id),date,time:selectedTime.slice(0,5),name,phone,token:bookingToken}});if(error||!data?.success)throw Error('Booking failed');
+const successBox=el('div','','notice');successBox.append(el('h2','התור נקבע בהצלחה!'),el('p',selectedService.name+' · '+fmt(date,{weekday:'long',day:'numeric',month:'long'})+' · '+selectedTime),btn('חזרה לקביעת תורים',()=>location.reload()));
+if(bookingWidget!==null){window.turnstile.remove(bookingWidget);bookingWidget=null;}bookingToken='';nameInput.value='';phoneInput.value='';bookingDone=true;$('step3').replaceChildren(successBox);selectedTime='';date='';if(admin)refreshAdmin();
+}catch(e){message.textContent='לא התקבל אישור להזמנה. בדוק מול הקליניקה לפני ניסיון נוסף.';resetBookingSecurity();}finally{bookingBusy=false;confirmButton.textContent='אישור הזמנה';$('back2')?.removeAttribute('disabled');nameInput.disabled=false;phoneInput.disabled=false;updateBookingButton();}};
+updateBookingButton();
+</script>
+</body>
+</html>
