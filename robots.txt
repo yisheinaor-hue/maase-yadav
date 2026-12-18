@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://maaseyadav.co.il/sitemap.xml
