@@ -1988,7 +1988,7 @@ const securityScript=document.createElement('script');
 securityScript.src=
  'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
-securityScript.async=true;
+securityScript.async=false;
 
 securityScript.onload=()=>
  window.turnstile.ready(startBookingSecurity);
